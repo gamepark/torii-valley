@@ -1,6 +1,6 @@
-import { GameTemplateOptionsSpecV2 } from '@gamepark/game-template/GameTemplateOptions'
-import { GameTemplateRules } from '@gamepark/game-template/GameTemplateRules'
-import { GameTemplateSetup } from '@gamepark/game-template/GameTemplateSetup'
+import { ToriiValleyOptionsSpecV2 } from '@gamepark/torii-valley/ToriiValleyOptions'
+import { ToriiValleyRules } from '@gamepark/torii-valley/ToriiValleyRules'
+import { ToriiValleySetup } from '@gamepark/torii-valley/ToriiValleySetup'
 import { GameProvider } from '@gamepark/react-game'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -12,10 +12,10 @@ import { Material } from './material/Material'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <GameProvider
-      game="game-template"
-      Rules={GameTemplateRules}
-      optionsSpec={GameTemplateOptionsSpecV2}
-      GameSetup={GameTemplateSetup}
+      game="torii-valley"
+      Rules={ToriiValleyRules}
+      optionsSpec={ToriiValleyOptionsSpecV2}
+      GameSetup={ToriiValleySetup}
       material={Material}
       locators={Locators}
       animations={gameAnimations}

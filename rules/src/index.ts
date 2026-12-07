@@ -1,3 +1,3 @@
-export { GameTemplateRules } from './GameTemplateRules'
-export { GameTemplateOptionsSpecV2 } from './GameTemplateOptions'
-export { GameTemplateSetup } from './GameTemplateSetup'
+export { ToriiValleyRules } from './ToriiValleyRules'
+export { ToriiValleyOptionsSpecV2 } from './ToriiValleyOptions'
+export { ToriiValleySetup } from './ToriiValleySetup'
