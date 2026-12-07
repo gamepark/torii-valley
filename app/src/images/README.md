@@ -26,6 +26,24 @@ Every image is a lossless WebP at **100 px per cm** of the physical piece, made 
   every side**: the sizes above are the piece alone, so the file is 40 px wider and taller
   (a tile file is 460 × 340).
 
+## One image, several copies
+
+Each design has a single image. The number of copies was given by the publisher (the rulebook does not
+list it):
+
+| Landscape | Plain | Red Torii | Yellow Torii | Green Torii | Blue Torii | Purple Torii | Brush | Total |
+|-----------|-------|-----------|--------------|-------------|------------|--------------|-------|-------|
+| Bamboo | 10 | 4 | 2 | 1 | – | – | 7 | 24 |
+| Cherry | 17 | 1 | – | 2 | – | 4 | – | 24 |
+| Mountain | 17 | 1 | 4 | – | 2 | – | – | 24 |
+| Water | 17 | 1 | – | – | 4 | 2 | – | 24 |
+| Village | 5 | – | 1 | 4 | 1 | 1 | – | 12 |
+| **Total** | 66 | 7 | 7 | 7 | 7 | 7 | 7 | **108** |
+
+- These counts live in the code as `landscapeTileCount` in `rules/src/material/LandscapeTile.ts`.
+- Scroll tokens: 4 in the box, valued 5, 4, 4 and 3. `Scroll4.webp` is used twice.
+- Paper tiles: 24 in the box, 6 of each color (orange, blue, green, pink).
+
 ## Missing from the publisher's files
 
 - The SOLO side of the large wheel.
