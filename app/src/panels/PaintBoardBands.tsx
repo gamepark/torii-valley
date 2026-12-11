@@ -5,7 +5,7 @@ import { MaterialType } from '@gamepark/torii-valley/material/MaterialType'
 import { PlayerColor } from '@gamepark/torii-valley/PlayerColor'
 import { ToriiValleyRules } from '@gamepark/torii-valley/ToriiValleyRules'
 import { FC } from 'react'
-import { bandHeight, bandPlacement, tablePosition } from '../locators/TableLayout'
+import { bandHeight, bandPlacement, firstPlayerTokenRoom, tablePosition } from '../locators/TableLayout'
 
 /** The color of each player, darkened from the paint pot of their board so that light text reads on it */
 const playerColors: Record<PlayerColor, string> = {
@@ -48,8 +48,12 @@ const PaintBoardBand: FC<{ player: PlayerColor; small: boolean }> = ({ player, s
   const name = usePlayerName(player)
   const active = rules.isTurnToPlay(player)
   const counts = toriiCounts(rules, player)
+  const firstPlayer = rules.material(MaterialType.FirstPlayerToken).player(player).length > 0
   return (
-    <div css={[bandCss, small && smallBandCss, active && activeCss]} style={{ backgroundColor: playerColors[player] }}>
+    <div
+      css={[bandCss, small && smallBandCss, active && activeCss]}
+      style={{ backgroundColor: playerColors[player], ...(firstPlayer && { paddingRight: `${firstPlayerTokenRoom / (small ? SMALL_BAND : 1)}em` }) }}
+    >
       <Avatar playerId={player} css={avatarCss} />
       <span css={nameCss}>{name}</span>
       <PlayerTimer playerId={player} css={timerCss} />

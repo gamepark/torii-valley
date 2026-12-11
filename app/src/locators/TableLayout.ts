@@ -59,7 +59,9 @@ export const bandHeight = 1.6
  * the boards of the next players, clockwise, are gathered in a column on the right of the mat, from top to bottom.
  * Each board has its band above it.
  */
-const sideColumnX = matSize.width / 2 + gap + otherBoardSize.width / 2
+/** Room on the left of each board for the Paintbrush laid beside it, standing (see paintbrushBesidePosition) */
+const paintbrushRoom = gap / 2 + paintbrushSize.height
+const sideColumnX = matSize.width / 2 + gap + paintbrushRoom * otherBoardScale + otherBoardSize.width / 2
 const topRowY = -matSize.height / 2 + bandHeight + otherBoardSize.height / 2
 const ownBoardY = matSize.height / 2 + gap + bandHeight + paintBoardSize.height / 2
 const seatPositions: XYCoordinates[] = [
@@ -104,24 +106,22 @@ export const paintbrushOnBoardPosition = (player: PlayerColor, players: PlayerCo
   return { x: board.x + (-paintBoardSize.width / 2 + 1.5) * scale, y: board.y + 0.25 * scale }
 }
 
-/** Beside a board, the Paintbrush stands along its right side, its tip upwards */
+/** The next turn, the Paintbrush is laid beside the board: it stands along its left side, its tip upwards */
 export const paintbrushBesidePosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
   const board = paintBoardPosition(player, players, me)
   const scale = paintBoardScale(player, players, me)
-  return { x: board.x + (paintBoardSize.width / 2 + gap / 2 + paintbrushSize.height / 2) * scale, y: board.y }
+  return { x: board.x - (paintBoardSize.width / 2 + gap / 2 + paintbrushSize.height / 2) * scale, y: board.y }
 }
 
 /**
- * The Seals and the Parchment won by a player. Beside the player's own board, they stand in a column on its left (its
- * right side is left to the Paintbrush). On the smaller boards, they straddle the left edge of the board, drawn smaller
- * like it.
+ * The Seals and the Parchment won by a player, on the right of their board (its left side is left to the Paintbrush),
+ * far from the Seals still available on the left of the table. Beside the player's own board, they stand in a column
+ * along it. On the smaller boards, they straddle its right edge, drawn smaller like it.
  */
-const ownTokensX = -paintBoardSize.width / 2 - gap - sealSize.width / 2
-
 const playerTokenColumn = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor) => {
   const board = paintBoardPosition(player, players, me)
   const scale = paintBoardScale(player, players, me)
-  const x = scale === 1 ? ownTokensX : board.x - (paintBoardSize.width / 2) * scale + 0.2
+  const x = scale === 1 ? board.x + paintBoardSize.width / 2 + gap / 2 + sealSize.width / 2 : board.x + (paintBoardSize.width / 2) * scale - 0.2
   return { x, top: board.y - (paintBoardSize.height / 2) * scale + 0.3, scale }
 }
 
@@ -135,11 +135,16 @@ export const playerParchmentPosition = (player: PlayerColor, players: PlayerColo
   return { x, y: top + (2 * (sealSize.height + 0.3) + parchmentDiameter / 2) * scale }
 }
 
-/** The starting token lies on the bottom right corner of the board of the first player */
+/**
+ * The starting token is drawn small at the right end of the band of the first player (the band keeps room for it), so
+ * that it hides no board.
+ */
+export const firstPlayerTokenScale = 0.5
+export const firstPlayerTokenRoom = 2.4
+
 export const firstPlayerTokenPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
-  const board = paintBoardPosition(player, players, me)
-  const scale = paintBoardScale(player, players, me)
-  return { x: board.x + (paintBoardSize.width / 2) * scale - 1.2, y: board.y + (paintBoardSize.height / 2) * scale - 1.2 }
+  const band = bandPlacement(player, players, me)
+  return { x: band.x + band.width - firstPlayerTokenRoom / 2, y: band.y + bandHeight / 2 }
 }
 
 /**
@@ -150,8 +155,8 @@ const landscapes = [Landscape.Mountain, Landscape.Village, Landscape.Bamboo, Lan
 const objectiveColumnGap = gap / 2
 const leftColumnWidth = 2 * objectiveCardSize.width + objectiveColumnGap
 const tableLeft = -matSize.width / 2 - gap - leftColumnWidth
-/** The other boards keep room on their right for the Paintbrush laid beside them (see paintbrushBesidePosition) */
-const tableRight = sideColumnX + otherBoardSize.width / 2 + otherBoardScale * (gap / 2 + paintbrushSize.height)
+/** The Seals and the Parchment straddle the right edge of the other boards (see playerTokenColumn) */
+const tableRight = sideColumnX + otherBoardSize.width / 2 + (sealSize.width / 2) * otherBoardScale
 const tableTop = -matSize.height / 2
 
 const objectiveCell = (index: number): XYCoordinates => ({
