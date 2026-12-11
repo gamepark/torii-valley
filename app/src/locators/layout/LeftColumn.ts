@@ -1,18 +1,18 @@
 import { LANDSCAPE } from '@gamepark/torii-valley/material/Landscape';
-import { XYCoordinates } from '@gamepark/rules-api';
+import { getEnumValues, XYCoordinates } from '@gamepark/rules-api';
 import { half } from './Geometry';
 import { GAP, OBJECTIVE_CARD_SIZE, SEAL_SIZE } from './MaterialSizes';
 import { TABLE_TOP } from './Seats';
 import { MAT_SIZE } from './TableCentre';
 
+const LANDSCAPES = getEnumValues(LANDSCAPE);
+const OBJECTIVE_COLUMNS = 2;
+const OBJECTIVE_COLUMN_GAP = half(GAP);
+const LEFT_COLUMN_WIDTH = OBJECTIVE_COLUMNS * OBJECTIVE_CARD_SIZE.width + (OBJECTIVE_COLUMNS - 1) * OBJECTIVE_COLUMN_GAP;
 /**
  * The left column, as wide as 2 Objective cards: the 5 Objective cards in 2 columns, in the order of the rulebook
  * (Mountain, Village, Bamboo, Water, Cherry), the stack of Parchments in the last cell, and the Seals under them.
  */
-const LANDSCAPES = [LANDSCAPE.MOUNTAIN, LANDSCAPE.VILLAGE, LANDSCAPE.BAMBOO, LANDSCAPE.WATER, LANDSCAPE.CHERRY];
-const OBJECTIVE_COLUMNS = 2;
-const OBJECTIVE_COLUMN_GAP = half(GAP);
-const LEFT_COLUMN_WIDTH = OBJECTIVE_COLUMNS * OBJECTIVE_CARD_SIZE.width + (OBJECTIVE_COLUMNS - 1) * OBJECTIVE_COLUMN_GAP;
 export const TABLE_LEFT = -half(MAT_SIZE.width) - GAP - LEFT_COLUMN_WIDTH;
 
 const objectiveCell = (index: number): XYCoordinates => ({
@@ -23,7 +23,7 @@ const objectiveCell = (index: number): XYCoordinates => ({
 export const objectivePosition = (landscape: LANDSCAPE): XYCoordinates => objectiveCell(LANDSCAPES.indexOf(landscape));
 
 export const PARCHMENT_STACK_POSITION: XYCoordinates = objectiveCell(LANDSCAPES.length);
-/** Each Parchment sits a bit higher than the one under it, so that the stack can be counted */
+/** Each Parchment sits a bit higher than the one under it (cm), so that the stack can be counted */
 export const PARCHMENT_SHIFT = 0.15;
 
 /** The Seals, under the Objectives: 3 on a first row, the 2 others under them, half a Seal to the right */

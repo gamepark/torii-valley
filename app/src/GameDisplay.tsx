@@ -2,6 +2,7 @@ import { css } from '@emotion/react';
 import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-game';
 import { tableBounds } from './locators/layout/TableBounds';
 import { PaintBoardBands } from './panels/PaintBoardBands';
+import { IS_DEVELOPMENT } from './dev/isDevelopment';
 
 /** Room around the table (em): the header on top, and on the right a lane for the zoom buttons, so that they cover no board */
 const TABLE_MARGIN = { top: 7, left: 0, right: 7, bottom: 0 };
@@ -9,10 +10,10 @@ const TABLE_MARGIN = { top: 7, left: 0, right: 7, bottom: 0 };
 export function GameDisplay() {
   return (
     <>
-      <GameTable {...tableBounds()} margin={TABLE_MARGIN} css={process.env.NODE_ENV === 'development' && TABLE_BORDER}>
+      <GameTable {...tableBounds()} margin={TABLE_MARGIN} css={IS_DEVELOPMENT && TABLE_BORDER}>
         <GameTableNavigation css={ZOOM_CSS} />
         <PaintBoardBands />
-        {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
+        {IS_DEVELOPMENT && <DevToolsHub fabBottom="calc(5em)" />}
       </GameTable>
     </>
   );

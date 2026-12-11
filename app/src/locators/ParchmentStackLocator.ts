@@ -5,7 +5,7 @@ import { Locator } from '@gamepark/react-game';
 import { MaterialItem } from '@gamepark/rules-api';
 import { PARCHMENT_SHIFT, PARCHMENT_STACK_POSITION } from './layout/LeftColumn';
 
-/** Thickness of a Parchment, so that each one is drawn over the one under it */
+/** Thickness of a Parchment (cm), so that each one is drawn over the one under it */
 const PARCHMENT_THICKNESS = 0.05;
 
 /** The stack of Parchments: each one a bit higher than the one under it, the highest value on top */

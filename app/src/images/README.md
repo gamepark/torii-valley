@@ -6,7 +6,7 @@ Every image is a lossless WebP at **100 px per cm** of the physical piece, made 
 | Folder | Content | Size (px) |
 |--------|---------|-----------|
 | `boards/` | 4 player boards, opaque | 2250 × 1700 |
-| `cards/fr/`, `cards/en/` | 16 objective cards per language, opaque | 630 × 880 |
+| `cards/fr/`, `cards/en/` | 15 Objective cards and the Torii scoring reminder per language, opaque | 630 × 880 |
 | `cards/back/` | 6 card backs (no text, taken from the French files), opaque | 630 × 880 |
 | `tiles/` | 22 landscape tile designs | 420 × 300 + margin |
 | `tiles/paper/` | 4 paper tiles (variant) | 420 × 300 + margin |

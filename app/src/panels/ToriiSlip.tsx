@@ -2,6 +2,7 @@ import { css } from '@emotion/react';
 import { TORII_COLOR, TORII_COLORS } from '@gamepark/torii-valley/material/ToriiColor';
 import { getToriiScore } from '@gamepark/torii-valley/material/ToriiScore';
 import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ToriiGate } from './ToriiGate';
 
 const TORII_INK: Record<TORII_COLOR, string> = {
@@ -16,23 +17,26 @@ const TORII_INK: Record<TORII_COLOR, string> = {
  * The collection of Torii, on a slip of cream paper pinned on the band: one column per color, one gate per Torii,
  * growing upwards. A color not collected yet shows a dotted gate. Each row of different colors is a set.
  */
-export const ToriiSlip: FC<{ counts: Record<TORII_COLOR, number> }> = ({ counts }) => (
-  <span css={SLIP_CSS}>
-    {TORII_COLORS.map((color) => (
-      <span key={color} css={COLUMN_CSS}>
-        {counts[color] ? (
-          [...Array(counts[color])].map((_, index) => <ToriiGate key={index} color={TORII_INK[color]} />)
-        ) : (
-          <ToriiGate color={TORII_INK[color]} empty />
-        )}
+export const ToriiSlip: FC<{ counts: Record<TORII_COLOR, number> }> = ({ counts }) => {
+  const { t } = useTranslation();
+  return (
+    <span css={SLIP_CSS}>
+      {TORII_COLORS.map((color) => (
+        <span key={color} css={COLUMN_CSS}>
+          {counts[color] ? (
+            [...Array(counts[color])].map((_, index) => <ToriiGate key={index} color={TORII_INK[color]} />)
+          ) : (
+            <ToriiGate color={TORII_INK[color]} empty />
+          )}
+        </span>
+      ))}
+      <span css={POINTS_CSS}>
+        {getToriiScore(counts)}
+        <small>{t('slip.points')}</small>
       </span>
-    ))}
-    <span css={POINTS_CSS}>
-      {getToriiScore(counts)}
-      <small>pts</small>
     </span>
-  </span>
-);
+  );
+};
 
 /** The slip stands on the right of the band, its bottom on the band: its columns grow above it */
 const SLIP_CSS = css`

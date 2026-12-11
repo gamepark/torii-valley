@@ -1,15 +1,10 @@
 import { getEnumValues, OptionsSpecV2 } from '@gamepark/rules-api';
 import { PLAYER_COLOR } from './PlayerColor';
 
-/**
- * This is the options for each player in the game.
- */
+/** A player of the new game: the id is their color, which gives them their Paint board */
 type PlayerOptions = { id: PLAYER_COLOR };
 
-/**
- * This is the type of object that the game receives when a new game is started.
- * The first generic parameter, "{}", can be changed to include game options like variants or expansions.
- */
+/** The object the game receives when a new game is started */
 export type ToriiValleyOptions = {
   players: PlayerOptions[];
 };

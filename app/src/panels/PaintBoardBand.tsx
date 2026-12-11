@@ -45,7 +45,7 @@ const BAND_CSS = css`
   box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
 `;
 
-/** The band of a smaller board is as narrow as it: its content is drawn smaller, the band keeps its height */
+/** Scale of the content of a smaller board's band (font size, in em): the band keeps its height */
 const SMALL_BAND = 0.8;
 
 const SMALL_BAND_CSS = css`

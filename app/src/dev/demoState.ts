@@ -6,14 +6,8 @@ import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
 import { PAINTBRUSH_PLACE } from '@gamepark/torii-valley/material/Paintbrush';
 import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
 import { randomInt, sample, shuffle } from 'es-toolkit';
+import { IS_DEVELOPMENT } from './isDevelopment';
 
-/**
- * Development only: turns the local game into a made-up game in progress, to look at the table (screenshots). It is not
- * a game the rules could reach: no rule has been played. Each call draws a new one. In the console: `demoState()`.
- *
- * The tiles of the boards come from the bag, plus a few taken from the wheels (their notches stay empty). Each player
- * gets at least 2 Torii of one color. The Paintbrush, some Seals and the top Parchments go to random players.
- */
 /** How much of a game is made up: counts of material, drawn between min and max (both included) */
 const DEMO = {
   wheelTilesTaken: 4,
@@ -33,6 +27,13 @@ const SEALS_WON = [
 
 const between = ({ min, max }: { min: number; max: number }) => randomInt(min, max + 1);
 
+/**
+ * Development only: turns the local game into a made-up game in progress, to look at the table (screenshots). It is not
+ * a game the rules could reach: no rule has been played. Each call draws a new one. In the console: `demoState()`.
+ *
+ * The tiles of the boards come from the bag, plus a few taken from the wheels (their notches stay empty). Each player
+ * gets at least 2 Torii of one color. The Paintbrush, some Seals and the top Parchments go to random players.
+ */
 const demoState = (game = 'torii-valley') => {
   const stored = JSON.parse(localStorage.getItem(game)!);
   const state: MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> = stored.state;
@@ -86,6 +87,6 @@ declare global {
   }
 }
 
-if (process.env.NODE_ENV === 'development') {
+if (IS_DEVELOPMENT) {
   window.demoState = demoState;
 }

@@ -1,5 +1,5 @@
 import { getEnumValues } from '@gamepark/rules-api';
-import { LANDSCAPE } from './Landscape';
+import { LANDSCAPE, LANDSCAPE_DIGIT } from './Landscape';
 import { TORII_COLOR, TORII_COLORS } from './ToriiColor';
 
 /**
@@ -31,7 +31,6 @@ export enum LANDSCAPE_TILE {
 }
 
 /** The tens of a tile id give its landscape, the units its Torii color or the Brush */
-const LANDSCAPE_DIGIT = 10;
 const BRUSH = 6;
 
 export const LANDSCAPE_TILES = getEnumValues(LANDSCAPE_TILE);

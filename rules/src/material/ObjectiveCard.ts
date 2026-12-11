@@ -1,5 +1,5 @@
 import { getEnumValues } from '@gamepark/rules-api';
-import { LANDSCAPE } from './Landscape';
+import { LANDSCAPE, LANDSCAPE_DIGIT } from './Landscape';
 
 /**
  * The 15 Objective cards: A, B or C for each Landscape. The id is the landscape × 10, plus 1 for A, 2 for B and 3 for C.
@@ -26,6 +26,4 @@ export enum OBJECTIVE_CARD {
 export const OBJECTIVE_CARDS = getEnumValues(OBJECTIVE_CARD);
 
 /** The tens of a card id give its landscape */
-const LANDSCAPE_DIGIT = 10;
-
 export const getObjectiveLandscape = (card: OBJECTIVE_CARD): LANDSCAPE => Math.floor(card / LANDSCAPE_DIGIT);
