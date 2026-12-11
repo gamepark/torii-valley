@@ -5,6 +5,9 @@
     "app"
   ],
   "author": "Romain Fromi <romain@game-park.com> (https://game-park.com/)",
+  "contributors": [
+    "Damien Renaud <contact@damien-renaud.com>"
+  ],
   "license": "ISC",
   "devDependencies": {
     "oxlint": "^1.96.0",

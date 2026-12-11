@@ -5,6 +5,9 @@
   "type": "module",
   "description": "The user interface of Torii Valley adaptation for Game Park",
   "author": "Romain Fromi <romain@game-park.com> (https://game-park.com/)",
+  "contributors": [
+    "Damien Renaud <contact@damien-renaud.com>"
+  ],
   "license": "ISC",
   "scripts": {
     "dev": "vite",
