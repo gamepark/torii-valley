@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 
 export const TheFirstStepHeader = () => {
-  return <>Hello world!</>
+  const { t } = useTranslation()
+  return <>{t('header.setup')}</>
 }
