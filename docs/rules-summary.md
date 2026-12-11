@@ -7,7 +7,7 @@ confirmed by Damien.
 
 ## Material
 - 4 Paint boards (grid; the highest row is dark = end trigger). **[TO CHECK] grid size (columns × rows), position of the Parchment space and of the 2 Seal rows (rows 2 and 4).**
-- 108 Landscape tiles, 5 Landscapes: Bamboo, Cherry Blossom, Mountain, Water, Village. 24 tiles per Landscape, except the Village (12). Each of the 5 Torii colours appears 7 times (35 Torii), and so does the Paintbrush (7 Bamboo tiles). Exact count per design: `landscapeTileCount` in `rules/src/material/LandscapeTile.ts` (given by the publisher).
+- 108 Landscape tiles, 5 Landscapes: Bamboo, Cherry Blossom, Mountain, Water, Village. 24 tiles per Landscape, except the Village (12). Each of the 5 Torii colours appears 7 times (35 Torii), and so does the Paintbrush (7 Bamboo tiles). Exact count per design: `LANDSCAPE_TILE_COUNT` in `rules/src/material/LandscapeTile.ts` (given by the publisher).
 - 24 Paper tiles (variant, not in V1).
 - 2 wheels (1 large, 1 small), each with notches and 2 arrows; the large one has a central space. SOLO side on the large wheel. **[TO CHECK] number of notches per wheel and position of the arrows.**
 - 16 Objective cards (A, B or C for each of the 5 Landscapes; +1?). **[TO CHECK] exact text of each card: to transcribe from the physical cards.**

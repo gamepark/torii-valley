@@ -40,7 +40,7 @@ list it):
 | Village | 5 | – | 1 | 4 | 1 | 1 | – | 12 |
 | **Total** | 66 | 7 | 7 | 7 | 7 | 7 | 7 | **108** |
 
-- These counts live in the code as `landscapeTileCount` in `rules/src/material/LandscapeTile.ts`.
+- These counts live in the code as `LANDSCAPE_TILE_COUNT` in `rules/src/material/LandscapeTile.ts`.
 - Scroll tokens: 4 in the box, valued 5, 4, 4 and 3. `Scroll4.webp` is used twice.
 - Paper tiles: 24 in the box, 6 of each color (orange, blue, green, pink).
 
