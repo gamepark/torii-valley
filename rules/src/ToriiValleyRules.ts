@@ -1,4 +1,4 @@
-import { MaterialGame, MaterialMove, MaterialRules, TimeLimit } from '@gamepark/rules-api'
+import { HiddenMaterialRules, hideItemId, MaterialGame, MaterialMove, PositiveSequenceStrategy, TimeLimit } from '@gamepark/rules-api'
 import { LocationType } from './material/LocationType'
 import { MaterialType } from './material/MaterialType'
 import { PlayerColor } from './PlayerColor'
@@ -10,14 +10,25 @@ import { TheFirstStepRule } from './rules/TheFirstStepRule'
  * It must follow Game Park "Rules" API so that the Game Park server can enforce the rules.
  */
 export class ToriiValleyRules
-  extends MaterialRules<PlayerColor, MaterialType, LocationType>
+  extends HiddenMaterialRules<PlayerColor, MaterialType, LocationType>
   implements TimeLimit<MaterialGame<PlayerColor, MaterialType, LocationType>, MaterialMove<PlayerColor, MaterialType, LocationType>, PlayerColor>
 {
   rules = {
     [RuleId.TheFirstStep]: TheFirstStepRule
   }
 
-  locationsStrategies = {}
+  locationsStrategies = {
+    [MaterialType.Parchment]: {
+      [LocationType.ParchmentStack]: new PositiveSequenceStrategy()
+    }
+  }
+
+  /** Nobody knows the tiles in the bag */
+  hidingStrategies = {
+    [MaterialType.LandscapeTile]: {
+      [LocationType.Bag]: hideItemId
+    }
+  }
 
   giveTime(): number {
     return 60
