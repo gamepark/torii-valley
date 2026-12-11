@@ -1,53 +1,56 @@
 /// <reference types="vitest/config" />
-import react from '@vitejs/plugin-react-swc'
-import path from 'path'
-import { defineConfig, loadEnv, PluginOption } from 'vite'
-import { imagetools } from 'vite-imagetools'
-import packageJson from './package.json' with { type: 'json' }
+import react from '@vitejs/plugin-react-swc';
+import path from 'path';
+import { defineConfig, loadEnv, PluginOption } from 'vite';
+import { imagetools } from 'vite-imagetools';
+import packageJson from './package.json' with { type: 'json' };
+
+/** Delay (ms) to gather the changes of the translation files saved at once */
+const TRANSLATION_RELOAD_DELAY = 100;
 
 function translationHmrPlugin(): PluginOption {
   return {
     name: 'translation-hmr',
     configureServer(server) {
-      const translationDir = path.resolve(import.meta.dirname, 'public/translation')
-      let timeout: ReturnType<typeof setTimeout>
+      const translationDir = path.resolve(import.meta.dirname, 'public/translation');
+      let timeout: ReturnType<typeof setTimeout>;
       server.watcher.on('change', (file) => {
         if (file.startsWith(translationDir) && file.endsWith('.json')) {
-          clearTimeout(timeout)
+          clearTimeout(timeout);
           timeout = setTimeout(() => {
-            server.ws.send({ type: 'custom', event: 'translation-update' })
-          }, 100)
+            server.ws.send({ type: 'custom', event: 'translation-update' });
+          }, TRANSLATION_RELOAD_DELAY);
         }
-      })
+      });
     }
-  }
+  };
 }
 
 function localeUrlPlugin(): PluginOption {
   return {
     name: 'locale-url',
     configureServer(server) {
-      const locale = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[0]
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[0];
       server.printUrls = () => {
-        const address = server.resolvedUrls
+        const address = server.resolvedUrls;
         if (address) {
-          const url = address.local[0] ?? `http://localhost:3000/`
-          console.log(`  ➜  Game: \x1b[36m${url}?locale=${locale}\x1b[0m`)
+          const url = address.local[0] ?? `http://localhost:3000/`;
+          console.log(`  ➜  Game: \x1b[36m${url}?locale=${locale}\x1b[0m`);
         }
-      }
+      };
     }
-  }
+  };
 }
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd())
+  const env = loadEnv(mode, process.cwd());
   return {
     build: {
       sourcemap: 'hidden'
     },
     server: {
-      port: 3000,
+      port: 3000
     },
     test: {
       server: {
@@ -68,6 +71,11 @@ export default defineConfig(({ mode }) => {
       'process.env.PUSHER_KEY': JSON.stringify(env.VITE_PUSHER_KEY),
       'process.env.VERSION': JSON.stringify(packageJson.version)
     },
-    plugins: [react({ jsxImportSource: '@emotion/react' }), imagetools({ defaultDirectives: () => new URLSearchParams({ format: 'webp' }) }), translationHmrPlugin(), localeUrlPlugin()]
-  }
-})
+    plugins: [
+      react({ jsxImportSource: '@emotion/react' }),
+      imagetools({ defaultDirectives: () => new URLSearchParams({ format: 'webp' }) }),
+      translationHmrPlugin(),
+      localeUrlPlugin()
+    ]
+  };
+});

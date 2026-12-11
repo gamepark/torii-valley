@@ -1,33 +1,33 @@
-export enum LocationType {
+export enum LOCATION_TYPE {
   /** The middle of the table, where the 2 wheels lie. id: the Wheel; no id: the space itself (drawn as the bamboo mat) */
-  WheelSpace = 1,
+  WHEEL_SPACE = 1,
   /** A notch around a wheel. id: the Wheel; x: the notch, clockwise from the one the right arrow points at (0) to the one the left arrow points at (last) */
-  WheelNotch,
+  WHEEL_NOTCH,
   /** The central space of the large wheel: the Landscape of its tile is the Landscape of the Parchment */
-  WheelCenter,
+  WHEEL_CENTER,
   /** The cloth bag of Landscape tiles, hidden from everyone */
-  Bag,
+  BAG,
   /** A player's Paint board, in front of them. player: the owner */
-  PaintBoard,
+  PAINT_BOARD,
   /**
    * A space of a Paint board, where a Landscape tile is placed. player: the owner; y: the row, 1 being the bottom row
    * (odd rows have 4 spaces, even rows 3, staggered); x: the space in its row, 0 being the leftmost
    */
-  PaintBoardSpace,
+  PAINT_BOARD_SPACE,
   /** The Paintbrush owned by a player. player: the owner; id: on their board (they took it this turn), or beside it */
-  PlayerPaintbrush,
+  PLAYER_PAINTBRUSH,
   /** The Seals a player won and has not used yet, beside their board. player: the owner; x: order in which they were won */
-  PlayerSeals,
+  PLAYER_SEALS,
   /** The Parchment a player won, beside their board. player: the owner */
-  PlayerParchment,
+  PLAYER_PARCHMENT,
   /** The Objective card of a Landscape, visible to everyone. id: the Landscape */
-  Objectives,
+  OBJECTIVES,
   /** The Seals still available, near the wheels. Each Seal has its own place, given by its Landscape */
-  SealSupply,
+  SEAL_SUPPLY,
   /** The stack of Parchments, highest value on top. x: height in the stack, the top Parchment having the highest x */
-  ParchmentStack,
+  PARCHMENT_STACK,
   /** The Paintbrush token, at the centre of the table while nobody holds it */
-  PaintbrushSpace,
+  PAINTBRUSH_SPACE,
   /** The starting token, in front of the first player. player: the first player */
-  FirstPlayerTokenSpace
+  FIRST_PLAYER_TOKEN_SPACE
 }

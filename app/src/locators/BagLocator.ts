@@ -1,13 +1,13 @@
-import { LocationType } from '@gamepark/torii-valley/material/LocationType'
-import { MaterialType } from '@gamepark/torii-valley/material/MaterialType'
-import { PlayerColor } from '@gamepark/torii-valley/PlayerColor'
-import { Locator } from '@gamepark/react-game'
+import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
+import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
+import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
+import { Locator } from '@gamepark/react-game';
 
 /** The tiles in the bag are not drawn: there is no image of the bag yet */
-class BagLocator extends Locator<PlayerColor, MaterialType, LocationType> {
-  hide() {
-    return true
+class BagLocator extends Locator<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> {
+  public hide() {
+    return true;
   }
 }
 
-export const bagLocator = new BagLocator()
+export const BAG_LOCATOR = new BagLocator();

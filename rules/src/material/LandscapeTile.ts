@@ -1,102 +1,74 @@
-import { getEnumValues } from '@gamepark/rules-api'
-
-export enum Landscape {
-  Mountain = 1,
-  Village,
-  Bamboo,
-  Water,
-  Cherry
-}
-
-export enum ToriiColor {
-  Red = 1,
-  Yellow,
-  Green,
-  Blue,
-  Purple
-}
+import { getEnumValues } from '@gamepark/rules-api';
+import { LANDSCAPE } from './Landscape';
+import { TORII_COLOR, TORII_COLORS } from './ToriiColor';
 
 /**
  * The 22 designs of Landscape tiles. The id is the landscape × 10, plus the Torii color, or 6 for the Brush.
  */
-export enum LandscapeTile {
-  Mountain = 10,
-  MountainRedTorii = 11,
-  MountainYellowTorii = 12,
-  MountainBlueTorii = 14,
-  Village = 20,
-  VillageYellowTorii = 22,
-  VillageGreenTorii = 23,
-  VillageBlueTorii = 24,
-  VillagePurpleTorii = 25,
-  Bamboo = 30,
-  BambooRedTorii = 31,
-  BambooYellowTorii = 32,
-  BambooGreenTorii = 33,
-  BambooBrush = 36,
-  Water = 40,
-  WaterRedTorii = 41,
-  WaterBlueTorii = 44,
-  WaterPurpleTorii = 45,
-  Cherry = 50,
-  CherryRedTorii = 51,
-  CherryGreenTorii = 53,
-  CherryPurpleTorii = 55
+export enum LANDSCAPE_TILE {
+  MOUNTAIN = 10,
+  MOUNTAIN_RED_TORII = 11,
+  MOUNTAIN_YELLOW_TORII = 12,
+  MOUNTAIN_BLUE_TORII = 14,
+  VILLAGE = 20,
+  VILLAGE_YELLOW_TORII = 22,
+  VILLAGE_GREEN_TORII = 23,
+  VILLAGE_BLUE_TORII = 24,
+  VILLAGE_PURPLE_TORII = 25,
+  BAMBOO = 30,
+  BAMBOO_RED_TORII = 31,
+  BAMBOO_YELLOW_TORII = 32,
+  BAMBOO_GREEN_TORII = 33,
+  BAMBOO_BRUSH = 36,
+  WATER = 40,
+  WATER_RED_TORII = 41,
+  WATER_BLUE_TORII = 44,
+  WATER_PURPLE_TORII = 45,
+  CHERRY = 50,
+  CHERRY_RED_TORII = 51,
+  CHERRY_GREEN_TORII = 53,
+  CHERRY_PURPLE_TORII = 55
 }
 
-const Brush = 6
+/** The tens of a tile id give its landscape, the units its Torii color or the Brush */
+const LANDSCAPE_DIGIT = 10;
+const BRUSH = 6;
 
-export const landscapeTiles = getEnumValues(LandscapeTile)
+export const LANDSCAPE_TILES = getEnumValues(LANDSCAPE_TILE);
 
-export const getLandscape = (tile: LandscapeTile): Landscape => Math.floor(tile / 10)
+export const getLandscape = (tile: LANDSCAPE_TILE): LANDSCAPE => Math.floor(tile / LANDSCAPE_DIGIT);
 
-export const getTorii = (tile: LandscapeTile): ToriiColor | undefined => (tile % 10 >= 1 && tile % 10 <= 5 ? tile % 10 : undefined)
+const getMark = (tile: LANDSCAPE_TILE) => tile % LANDSCAPE_DIGIT;
 
-export const hasBrush = (tile: LandscapeTile): boolean => tile % 10 === Brush
+export const getTorii = (tile: LANDSCAPE_TILE): TORII_COLOR | undefined => TORII_COLORS.find((color) => color === getMark(tile));
+
+export const hasBrush = (tile: LANDSCAPE_TILE): boolean => getMark(tile) === BRUSH;
 
 /**
  * Number of copies of each design among the 108 tiles (given by the publisher: the rulebook does not list them).
  * Each landscape has 24 tiles, except the Village which has 12. Each Torii color appears 7 times, and so does the Brush.
  */
-export const landscapeTileCount: Record<LandscapeTile, number> = {
-  [LandscapeTile.Mountain]: 17,
-  [LandscapeTile.MountainRedTorii]: 1,
-  [LandscapeTile.MountainYellowTorii]: 4,
-  [LandscapeTile.MountainBlueTorii]: 2,
-  [LandscapeTile.Village]: 5,
-  [LandscapeTile.VillageYellowTorii]: 1,
-  [LandscapeTile.VillageGreenTorii]: 4,
-  [LandscapeTile.VillageBlueTorii]: 1,
-  [LandscapeTile.VillagePurpleTorii]: 1,
-  [LandscapeTile.Bamboo]: 10,
-  [LandscapeTile.BambooRedTorii]: 4,
-  [LandscapeTile.BambooYellowTorii]: 2,
-  [LandscapeTile.BambooGreenTorii]: 1,
-  [LandscapeTile.BambooBrush]: 7,
-  [LandscapeTile.Water]: 17,
-  [LandscapeTile.WaterRedTorii]: 1,
-  [LandscapeTile.WaterBlueTorii]: 4,
-  [LandscapeTile.WaterPurpleTorii]: 2,
-  [LandscapeTile.Cherry]: 17,
-  [LandscapeTile.CherryRedTorii]: 1,
-  [LandscapeTile.CherryGreenTorii]: 2,
-  [LandscapeTile.CherryPurpleTorii]: 4
-}
-
-export const toriiColors = getEnumValues(ToriiColor)
-
-/** Points of a set of Torii of different colors, by size of the set (rulebook page 4): 1 → 0, 2 → 2, 3 → 4, 4 → 7, 5 → 10 */
-const toriiSetPoints = [0, 0, 2, 4, 7, 10]
-
-/**
- * Points of a collection of Torii, given the number of Torii of each color. Each Torii belongs to one set only, and the
- * sets are made as large as possible: the n-th set holds every color that has at least n Torii.
- */
-export const getToriiScore = (counts: Record<ToriiColor, number>): number => {
-  const max = Math.max(...Object.values(counts))
-  let score = 0
-  for (let set = 1; set <= max; set++) {
-    score += toriiSetPoints[toriiColors.filter((color) => counts[color] >= set).length]
-  }
-  return score
-}
+export const LANDSCAPE_TILE_COUNT: Record<LANDSCAPE_TILE, number> = {
+  [LANDSCAPE_TILE.MOUNTAIN]: 17,
+  [LANDSCAPE_TILE.MOUNTAIN_RED_TORII]: 1,
+  [LANDSCAPE_TILE.MOUNTAIN_YELLOW_TORII]: 4,
+  [LANDSCAPE_TILE.MOUNTAIN_BLUE_TORII]: 2,
+  [LANDSCAPE_TILE.VILLAGE]: 5,
+  [LANDSCAPE_TILE.VILLAGE_YELLOW_TORII]: 1,
+  [LANDSCAPE_TILE.VILLAGE_GREEN_TORII]: 4,
+  [LANDSCAPE_TILE.VILLAGE_BLUE_TORII]: 1,
+  [LANDSCAPE_TILE.VILLAGE_PURPLE_TORII]: 1,
+  [LANDSCAPE_TILE.BAMBOO]: 10,
+  [LANDSCAPE_TILE.BAMBOO_RED_TORII]: 4,
+  [LANDSCAPE_TILE.BAMBOO_YELLOW_TORII]: 2,
+  [LANDSCAPE_TILE.BAMBOO_GREEN_TORII]: 1,
+  [LANDSCAPE_TILE.BAMBOO_BRUSH]: 7,
+  [LANDSCAPE_TILE.WATER]: 17,
+  [LANDSCAPE_TILE.WATER_RED_TORII]: 1,
+  [LANDSCAPE_TILE.WATER_BLUE_TORII]: 4,
+  [LANDSCAPE_TILE.WATER_PURPLE_TORII]: 2,
+  [LANDSCAPE_TILE.CHERRY]: 17,
+  [LANDSCAPE_TILE.CHERRY_RED_TORII]: 1,
+  [LANDSCAPE_TILE.CHERRY_GREEN_TORII]: 2,
+  [LANDSCAPE_TILE.CHERRY_PURPLE_TORII]: 4
+};

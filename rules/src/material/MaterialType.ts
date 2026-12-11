@@ -1,10 +1,10 @@
-export enum MaterialType {
-  Wheel = 1,
-  LandscapeTile,
-  PaintBoard,
-  ObjectiveCard,
-  Seal,
-  Parchment,
-  Paintbrush,
-  FirstPlayerToken
+export enum MATERIAL_TYPE {
+  WHEEL = 1,
+  LANDSCAPE_TILE,
+  PAINT_BOARD,
+  OBJECTIVE_CARD,
+  SEAL,
+  PARCHMENT,
+  PAINTBRUSH,
+  FIRST_PLAYER_TOKEN
 }

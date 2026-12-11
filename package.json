@@ -21,7 +21,7 @@
     "build": "yarn workspace @gamepark/torii-valley-app run build",
     "deploy": "yarn workspace @gamepark/torii-valley-app run deploy",
     "publish": "yarn workspace @gamepark/torii-valley run publish",
-    "lint": "oxlint",
+    "lint": "oxlint && prettier --check \"rules/src/**/*.{ts,tsx}\" \"app/src/**/*.{ts,tsx}\" \"lint/**/*.mjs\"",
     "linkgp": "yarn link ../rules-api ../react-client ../react-game -r && git update-index --skip-worktree package.json yarn.lock",
     "unlinkgp": "git update-index --no-skip-worktree package.json yarn.lock && yarn unlink ../react-game ../react-client ../rules-api"
   },

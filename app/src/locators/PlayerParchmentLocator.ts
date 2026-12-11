@@ -1,16 +1,17 @@
-import { LocationType } from '@gamepark/torii-valley/material/LocationType'
-import { MaterialType } from '@gamepark/torii-valley/material/MaterialType'
-import { PlayerColor } from '@gamepark/torii-valley/PlayerColor'
-import { MaterialContext } from '@gamepark/react-game'
-import { Location } from '@gamepark/rules-api'
-import { PlayerAreaLocator } from './PlayerAreaLocator'
-import { playerParchmentPosition } from './TableLayout'
+import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
+import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
+import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
+import { MaterialContext } from '@gamepark/react-game';
+import { Location } from '@gamepark/rules-api';
+import { PlayerAreaLocator } from './PlayerAreaLocator';
+import { playerParchmentPosition } from './layout/PlayerArea';
+import { DEPTH } from './layout/Depths';
 
 /** The Parchment won by a player, under their Seals */
 class PlayerParchmentLocator extends PlayerAreaLocator {
-  getCoordinates(location: Location<PlayerColor, LocationType>, { rules, player }: MaterialContext<PlayerColor, MaterialType, LocationType>) {
-    return { ...playerParchmentPosition(location.player!, rules.players, player), z: 0.5 }
+  public getCoordinates(location: Location<PLAYER_COLOR, LOCATION_TYPE>, { rules, player }: MaterialContext<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>) {
+    return { ...playerParchmentPosition(location.player!, rules.players, player), z: DEPTH.playerToken };
   }
 }
 
-export const playerParchmentLocator = new PlayerParchmentLocator()
+export const PLAYER_PARCHMENT_LOCATOR = new PlayerParchmentLocator();

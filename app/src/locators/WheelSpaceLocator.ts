@@ -1,25 +1,29 @@
-import { LocationType } from '@gamepark/torii-valley/material/LocationType'
-import { MaterialType } from '@gamepark/torii-valley/material/MaterialType'
-import { Wheel } from '@gamepark/torii-valley/material/Wheel'
-import { PlayerColor } from '@gamepark/torii-valley/PlayerColor'
-import { LocationDescription, Locator } from '@gamepark/react-game'
-import { Location } from '@gamepark/rules-api'
-import { BambooMat } from '../images/Images'
-import { matCenter, matSize, wheelCenters } from './TableLayout'
+import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
+import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
+import { WHEEL } from '@gamepark/torii-valley/material/Wheel';
+import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
+import { LocationDescription, Locator } from '@gamepark/react-game';
+import { Location } from '@gamepark/rules-api';
+import { BambooMat } from '../images/TableImages';
+import { MAT_CENTER, MAT_SIZE, WHEEL_CENTERS } from './layout/TableCentre';
+import { DEPTH } from './layout/Depths';
+
+/** Radius of the rounded corners of the mat (cm) */
+const MAT_CORNER_RADIUS = 0.3;
 
 /** The middle of the table: the bamboo mat (the location without id), and the 2 wheels lying on it */
-class WheelSpaceLocator extends Locator<PlayerColor, MaterialType, LocationType> {
-  location = { type: LocationType.WheelSpace }
-  locationDescription = new LocationDescription<PlayerColor, MaterialType, LocationType>({ ...matSize, borderRadius: 0.3 })
+class WheelSpaceLocator extends Locator<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> {
+  public location = { type: LOCATION_TYPE.WHEEL_SPACE };
+  public locationDescription = new LocationDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>({ ...MAT_SIZE, borderRadius: MAT_CORNER_RADIUS });
 
-  constructor() {
-    super()
-    this.locationDescription.image = BambooMat
+  public constructor() {
+    super();
+    this.locationDescription.image = BambooMat;
   }
 
-  getCoordinates(location: Location<PlayerColor, LocationType>) {
-    return location.id === undefined ? { ...matCenter, z: 0 } : { ...wheelCenters[location.id as Wheel], z: 0.05 }
+  public getCoordinates(location: Location<PLAYER_COLOR, LOCATION_TYPE>) {
+    return location.id === undefined ? { ...MAT_CENTER, z: DEPTH.mat } : { ...WHEEL_CENTERS[location.id as WHEEL], z: DEPTH.wheel };
   }
 }
 
-export const wheelSpaceLocator = new WheelSpaceLocator()
+export const WHEEL_SPACE_LOCATOR = new WheelSpaceLocator();

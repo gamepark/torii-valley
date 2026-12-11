@@ -1,0 +1,7 @@
+export enum LANDSCAPE {
+  MOUNTAIN = 1,
+  VILLAGE,
+  BAMBOO,
+  WATER,
+  CHERRY
+}

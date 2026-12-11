@@ -1,26 +1,32 @@
-import { LocationType } from '@gamepark/torii-valley/material/LocationType'
-import { MaterialType } from '@gamepark/torii-valley/material/MaterialType'
-import { Wheel, wheelNotches } from '@gamepark/torii-valley/material/Wheel'
-import { PlayerColor } from '@gamepark/torii-valley/PlayerColor'
-import { Locator } from '@gamepark/react-game'
-import { Location } from '@gamepark/rules-api'
-import { notchRadius, wheelCenters } from './TableLayout'
+import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
+import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
+import { WHEEL, WHEEL_NOTCHES } from '@gamepark/torii-valley/material/Wheel';
+import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
+import { Locator } from '@gamepark/react-game';
+import { Location } from '@gamepark/rules-api';
+import { NOTCH_RADIUS, WHEEL_CENTERS } from './layout/TableCentre';
+import { DEPTH } from './layout/Depths';
+
+const FULL_TURN = 360;
+const HALF_TURN = 180;
+/** The tile of a notch is centred in it: half a notch after its start */
+const NOTCH_MIDDLE = 0.5;
 
 /**
  * The notches around a wheel. Notch 0 is the one the right arrow points at, on the right of the top lobe; the notches
  * follow clockwise, and the last one is the one the left arrow points at. Each tile points to the center of the wheel.
  */
-class WheelNotchLocator extends Locator<PlayerColor, MaterialType, LocationType> {
-  getCoordinates(location: Location<PlayerColor, LocationType>) {
-    const wheel = location.id as Wheel
-    const angle = (this.getRotateZ(location) * Math.PI) / 180
-    const center = wheelCenters[wheel]
-    return { x: center.x + notchRadius[wheel] * Math.sin(angle), y: center.y - notchRadius[wheel] * Math.cos(angle), z: 0.1 }
+class WheelNotchLocator extends Locator<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> {
+  public getCoordinates(location: Location<PLAYER_COLOR, LOCATION_TYPE>) {
+    const wheel = location.id as WHEEL;
+    const angle = (this.getRotateZ(location) * Math.PI) / HALF_TURN;
+    const center = WHEEL_CENTERS[wheel];
+    return { x: center.x + NOTCH_RADIUS[wheel] * Math.sin(angle), y: center.y - NOTCH_RADIUS[wheel] * Math.cos(angle), z: DEPTH.onMat };
   }
 
-  getRotateZ(location: Location<PlayerColor, LocationType>) {
-    return (360 / wheelNotches[location.id as Wheel]) * (location.x! + 0.5)
+  public getRotateZ(location: Location<PLAYER_COLOR, LOCATION_TYPE>) {
+    return (FULL_TURN / WHEEL_NOTCHES[location.id as WHEEL]) * (location.x! + NOTCH_MIDDLE);
   }
 }
 
-export const wheelNotchLocator = new WheelNotchLocator()
+export const WHEEL_NOTCH_LOCATOR = new WheelNotchLocator();

@@ -1,22 +1,99 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc"],
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc"
+  ],
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["**/dist/**"],
+  "ignorePatterns": [
+    "**/dist/**",
+    "lint/**"
+  ],
   "rules": {
-    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 150,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "no-magic-numbers": [
+      "error",
+      {
+        "ignore": [
+          0,
+          1,
+          -1
+        ],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        "ignoreEnums": true,
+        "ignoreNumericLiteralTypes": true,
+        "ignoreReadonlyClassProperties": true,
+        "ignoreTypeIndexes": true,
+        "enforceConst": true
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "eqeqeq": [
+      "error",
+      "always",
+      {
+        "null": "ignore"
+      }
+    ],
+    "typescript/explicit-member-accessibility": [
+      "error",
+      {
+        "accessibility": "explicit"
+      }
+    ],
+    "torii/upper-snake-case": "error",
+    "torii/private-underscore": "error"
   },
   "overrides": [
     {
-      "files": ["app/**/*.{ts,tsx}"],
-      "plugins": ["typescript", "unicorn", "oxc", "react"],
+      "files": [
+        "app/**/*.{ts,tsx}"
+      ],
+      "plugins": [
+        "typescript",
+        "unicorn",
+        "oxc",
+        "react"
+      ],
       "rules": {
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "warn",
-        "react/only-export-components": ["warn", { "allowConstantExport": true }]
+        "react/only-export-components": [
+          "warn",
+          {
+            "allowConstantExport": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx"
+      ],
+      "rules": {
+        "no-magic-numbers": "off"
       }
     }
+  ],
+  "jsPlugins": [
+    "./lint/naming-plugin.mjs"
   ]
 }
