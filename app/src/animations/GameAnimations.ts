@@ -1,3 +1,3 @@
-import { MaterialGameAnimations } from '@gamepark/react-game'
+import { MaterialGameAnimations } from '@gamepark/react-game';
 
-export const gameAnimations = new MaterialGameAnimations()
+export const GAME_ANIMATIONS = new MaterialGameAnimations();

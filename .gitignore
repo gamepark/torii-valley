@@ -40,3 +40,5 @@ tmpclaude-*
 
 # Visual Studio Code
 .vscode
+# Personal Claude Code instructions
+CLAUDE.local.md

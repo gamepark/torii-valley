@@ -1,18 +1,13 @@
-import { getEnumValues, OptionsSpecV2 } from '@gamepark/rules-api'
-import { PlayerColor } from './PlayerColor'
+import { getEnumValues, OptionsSpecV2 } from '@gamepark/rules-api';
+import { PLAYER_COLOR } from './PlayerColor';
 
-/**
- * This is the options for each player in the game.
- */
-type PlayerOptions = { id: PlayerColor }
+/** A player of the new game: the id is their color, which gives them their Paint board */
+type PlayerOptions = { id: PLAYER_COLOR };
 
-/**
- * This is the type of object that the game receives when a new game is started.
- * The first generic parameter, "{}", can be changed to include game options like variants or expansions.
- */
+/** The object the game receives when a new game is started */
 export type ToriiValleyOptions = {
-  players: PlayerOptions[]
-}
+  players: PlayerOptions[];
+};
 
 /**
  * The structure of everything a host can choose before the game starts — and nothing else.
@@ -31,8 +26,8 @@ export type ToriiValleyOptions = {
  * `players` must match the range declared for the game on the platform — it is the root that every other
  * range narrows, and a disagreement silently changes which tables exist.
  */
-export const ToriiValleyOptionsSpecV2: OptionsSpecV2 = {
+export const TORII_VALLEY_OPTIONS_SPEC_V2: OptionsSpecV2 = {
   specVersion: 2,
   players: { min: 2, max: 4 },
-  identities: { values: getEnumValues(PlayerColor) }
-}
+  identities: { values: getEnumValues(PLAYER_COLOR) }
+};

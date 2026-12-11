@@ -6,7 +6,7 @@ Every image is a lossless WebP at **100 px per cm** of the physical piece, made 
 | Folder | Content | Size (px) |
 |--------|---------|-----------|
 | `boards/` | 4 player boards, opaque | 2250 × 1700 |
-| `cards/fr/`, `cards/en/` | 16 objective cards per language, opaque | 630 × 880 |
+| `cards/fr/`, `cards/en/` | 15 Objective cards and the Torii scoring reminder per language, opaque | 630 × 880 |
 | `cards/back/` | 6 card backs (no text, taken from the French files), opaque | 630 × 880 |
 | `tiles/` | 22 landscape tile designs | 420 × 300 + margin |
 | `tiles/paper/` | 4 paper tiles (variant) | 420 × 300 + margin |
@@ -40,7 +40,7 @@ list it):
 | Village | 5 | – | 1 | 4 | 1 | 1 | – | 12 |
 | **Total** | 66 | 7 | 7 | 7 | 7 | 7 | 7 | **108** |
 
-- These counts live in the code as `landscapeTileCount` in `rules/src/material/LandscapeTile.ts`.
+- These counts live in the code as `LANDSCAPE_TILE_COUNT` in `rules/src/material/LandscapeTile.ts`.
 - Scroll tokens: 4 in the box, valued 5, 4, 4 and 3. `Scroll4.webp` is used twice.
 - Paper tiles: 24 in the box, 6 of each color (orange, blue, green, pink).
 
