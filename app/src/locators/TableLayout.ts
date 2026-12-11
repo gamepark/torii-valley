@@ -6,7 +6,7 @@ import { XYCoordinates } from '@gamepark/rules-api'
 /**
  * The layout of the table, in cm (1 em = 1 cm of the real material, the images being at 100 px per cm).
  * It follows the table mockup v3: the bamboo mat with the 2 wheels in the middle, the player's own Paint board under it,
- * the other boards, smaller, gathered on the right; the Objectives, the Parchments and the Seals on the left.
+ * the other boards, smaller, gathered on the right, each with its player band on top; the Objectives, the Parchments and the Seals on the left.
  *
  * Sizes include the 0.2 cm cardboard shadow drawn around the cut out pieces (see images/README.md).
  */
@@ -51,16 +51,20 @@ export const paintbrushPosition: XYCoordinates = { x: 9.5, y: 8.6 }
 export const otherBoardScale = 0.55
 const otherBoardSize = { width: paintBoardSize.width * otherBoardScale, height: paintBoardSize.height * otherBoardScale }
 
+/** Height of the band glued on the top edge of each board, with the name, the timer and the Torii of the player */
+export const bandHeight = 1.6
+
 /**
  * The seats around the table, relative to the player who looks at it: 0 is themself, their board under the mat;
  * the boards of the next players, clockwise, are gathered in a column on the right of the mat, from top to bottom.
+ * Each board has its band above it.
  */
 const sideColumnX = matSize.width / 2 + gap + otherBoardSize.width / 2
-const topRowY = -matSize.height / 2 + otherBoardSize.height / 2
-const ownBoardY = matSize.height / 2 + gap + paintBoardSize.height / 2
+const topRowY = -matSize.height / 2 + bandHeight + otherBoardSize.height / 2
+const ownBoardY = matSize.height / 2 + gap + bandHeight + paintBoardSize.height / 2
 const seatPositions: XYCoordinates[] = [
   { x: 0, y: ownBoardY },
-  ...[0, 1, 2].map((row) => ({ x: sideColumnX, y: topRowY + row * (otherBoardSize.height + gap) }))
+  ...[0, 1, 2].map((row) => ({ x: sideColumnX, y: topRowY + row * (bandHeight + otherBoardSize.height + gap) }))
 ]
 
 /** The seat of a player: 0 for the player who looks at the table (or the first player for a spectator), then clockwise */
@@ -72,6 +76,14 @@ export const getSeat = (player: PlayerColor, players: PlayerColor[], me?: Player
 export const paintBoardPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor) => seatPositions[getSeat(player, players, me)]
 
 export const paintBoardScale = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor) => (getSeat(player, players, me) === 0 ? 1 : otherBoardScale)
+
+/** The band of a player: its top left corner and its width, the width of their board */
+export const bandPlacement = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor) => {
+  const board = paintBoardPosition(player, players, me)
+  const scale = paintBoardScale(player, players, me)
+  const width = paintBoardSize.width * scale
+  return { x: board.x - width / 2, y: board.y - (paintBoardSize.height * scale) / 2 - bandHeight, width, small: scale !== 1 }
+}
 
 /** The starting token lies on the bottom right corner of the board of the first player */
 export const firstPlayerTokenPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
@@ -120,4 +132,10 @@ const tableBottom = Math.max(ownBoardY + paintBoardSize.height / 2, sealTop + 2 
 export const tableBounds = () => {
   const margin = 0.3
   return { xMin: tableLeft - margin, xMax: tableRight + margin, yMin: tableTop - margin, yMax: tableBottom + margin }
+}
+
+/** CSS position of a point of the table, for what is drawn on the table outside the material (the bands) */
+export const tablePosition = ({ x, y }: XYCoordinates) => {
+  const { xMin, yMin } = tableBounds()
+  return { left: `${x - xMin}em`, top: `${y - yMin}em` }
 }

@@ -1,15 +1,15 @@
 import { css } from '@emotion/react'
 import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-game'
 import { tableBounds } from './locators/TableLayout'
-import { PlayerPanels } from './panels/PlayerPanels'
+import { PaintBoardBands } from './panels/PaintBoardBands'
 
 export function GameDisplay() {
-  const margin = { top: 7, left: 4, right: 30, bottom: 0 }
+  const margin = { top: 7, left: 0, right: 0, bottom: 0 }
   return (
     <>
       <GameTable {...tableBounds()} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
-        <GameTableNavigation />
-        <PlayerPanels />
+        <GameTableNavigation css={zoomCss} />
+        <PaintBoardBands />
         {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
       </GameTable>
     </>
@@ -18,4 +18,14 @@ export function GameDisplay() {
 
 const tableBorder = css`
   border: 1px solid white;
+`
+
+/** The zoom buttons, in a column at the top right of the screen, under the menu button (the framework lays them at the top left, on the Objectives) */
+const zoomCss = css`
+  && {
+    flex-direction: column;
+    top: 8em;
+    left: auto;
+    right: 1.4em;
+  }
 `
