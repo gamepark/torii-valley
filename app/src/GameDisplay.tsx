@@ -4,7 +4,8 @@ import { tableBounds } from './locators/TableLayout'
 import { PaintBoardBands } from './panels/PaintBoardBands'
 
 export function GameDisplay() {
-  const margin = { top: 7, left: 0, right: 0, bottom: 0 }
+  /** The right margin keeps a lane for the zoom buttons, so that they cover no board */
+  const margin = { top: 7, left: 0, right: 7, bottom: 0 }
   return (
     <>
       <GameTable {...tableBounds()} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
