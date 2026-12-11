@@ -20,6 +20,9 @@ export class ToriiValleyRules
   locationsStrategies = {
     [MaterialType.Parchment]: {
       [LocationType.ParchmentStack]: new PositiveSequenceStrategy()
+    },
+    [MaterialType.Seal]: {
+      [LocationType.PlayerSeals]: new PositiveSequenceStrategy()
     }
   }
 

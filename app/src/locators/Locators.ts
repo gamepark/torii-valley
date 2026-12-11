@@ -6,8 +6,12 @@ import { bagLocator } from './BagLocator'
 import { firstPlayerTokenSpaceLocator } from './FirstPlayerTokenSpaceLocator'
 import { objectivesLocator } from './ObjectivesLocator'
 import { paintBoardLocator } from './PaintBoardLocator'
+import { paintBoardSpaceLocator } from './PaintBoardSpaceLocator'
 import { paintbrushSpaceLocator } from './PaintbrushSpaceLocator'
 import { parchmentStackLocator } from './ParchmentStackLocator'
+import { playerPaintbrushLocator } from './PlayerPaintbrushLocator'
+import { playerParchmentLocator } from './PlayerParchmentLocator'
+import { playerSealsLocator } from './PlayerSealsLocator'
 import { sealSupplyLocator } from './SealSupplyLocator'
 import { wheelCenterLocator } from './WheelCenterLocator'
 import { wheelNotchLocator } from './WheelNotchLocator'
@@ -19,6 +23,10 @@ export const Locators: Partial<Record<LocationType, Locator<PlayerColor, Materia
   [LocationType.WheelCenter]: wheelCenterLocator,
   [LocationType.Bag]: bagLocator,
   [LocationType.PaintBoard]: paintBoardLocator,
+  [LocationType.PaintBoardSpace]: paintBoardSpaceLocator,
+  [LocationType.PlayerPaintbrush]: playerPaintbrushLocator,
+  [LocationType.PlayerSeals]: playerSealsLocator,
+  [LocationType.PlayerParchment]: playerParchmentLocator,
   [LocationType.Objectives]: objectivesLocator,
   [LocationType.SealSupply]: sealSupplyLocator,
   [LocationType.ParchmentStack]: parchmentStackLocator,

@@ -9,6 +9,17 @@ export enum LocationType {
   Bag,
   /** A player's Paint board, in front of them. player: the owner */
   PaintBoard,
+  /**
+   * A space of a Paint board, where a Landscape tile is placed. player: the owner; y: the row, 1 being the bottom row
+   * (odd rows have 4 spaces, even rows 3, staggered); x: the space in its row, 0 being the leftmost
+   */
+  PaintBoardSpace,
+  /** The Paintbrush owned by a player. player: the owner; id: on their board (they took it this turn), or beside it */
+  PlayerPaintbrush,
+  /** The Seals a player won and has not used yet, beside their board. player: the owner; x: order in which they were won */
+  PlayerSeals,
+  /** The Parchment a player won, beside their board. player: the owner */
+  PlayerParchment,
   /** The Objective card of a Landscape, visible to everyone. id: the Landscape */
   Objectives,
   /** The Seals still available, near the wheels. Each Seal has its own place, given by its Landscape */

@@ -85,6 +85,56 @@ export const bandPlacement = (player: PlayerColor, players: PlayerColor[], me?: 
   return { x: board.x - width / 2, y: board.y - (paintBoardSize.height * scale) / 2 - bandHeight, width, small: scale !== 1 }
 }
 
+/**
+ * A space of a Paint board, measured on the board image (2250 × 1700 px): the odd rows have 4 spaces, the even rows 3,
+ * staggered; each row is 154.7 px above the one under it.
+ */
+export const boardSpacePosition = (player: PlayerColor, players: PlayerColor[], me: PlayerColor | undefined, x: number, y: number): XYCoordinates => {
+  const board = paintBoardPosition(player, players, me)
+  const scale = paintBoardScale(player, players, me)
+  const px = y % 2 ? 484 + 484 * x : 726 + 483 * x
+  const py = 1432 - 154.7 * (y - 1)
+  return { x: board.x + ((px - 1125) / 100) * scale, y: board.y + ((py - 850) / 100) * scale }
+}
+
+/** On a board, the Paintbrush covers the brush painted on its left side, its tip upwards */
+export const paintbrushOnBoardPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
+  const board = paintBoardPosition(player, players, me)
+  const scale = paintBoardScale(player, players, me)
+  return { x: board.x + (-paintBoardSize.width / 2 + 1.5) * scale, y: board.y + 0.25 * scale }
+}
+
+/** Beside a board, the Paintbrush stands along its right side, its tip upwards */
+export const paintbrushBesidePosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
+  const board = paintBoardPosition(player, players, me)
+  const scale = paintBoardScale(player, players, me)
+  return { x: board.x + (paintBoardSize.width / 2 + gap / 2 + paintbrushSize.height / 2) * scale, y: board.y }
+}
+
+/**
+ * The Seals and the Parchment won by a player. Beside the player's own board, they stand in a column on its left (its
+ * right side is left to the Paintbrush). On the smaller boards, they straddle the left edge of the board, drawn smaller
+ * like it.
+ */
+const ownTokensX = -paintBoardSize.width / 2 - gap - sealSize.width / 2
+
+const playerTokenColumn = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor) => {
+  const board = paintBoardPosition(player, players, me)
+  const scale = paintBoardScale(player, players, me)
+  const x = scale === 1 ? ownTokensX : board.x - (paintBoardSize.width / 2) * scale + 0.2
+  return { x, top: board.y - (paintBoardSize.height / 2) * scale + 0.3, scale }
+}
+
+export const playerSealPosition = (player: PlayerColor, players: PlayerColor[], me: PlayerColor | undefined, index: number): XYCoordinates => {
+  const { x, top, scale } = playerTokenColumn(player, players, me)
+  return { x, y: top + (sealSize.height / 2 + index * (sealSize.height + 0.3)) * scale }
+}
+
+export const playerParchmentPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
+  const { x, top, scale } = playerTokenColumn(player, players, me)
+  return { x, y: top + (2 * (sealSize.height + 0.3) + parchmentDiameter / 2) * scale }
+}
+
 /** The starting token lies on the bottom right corner of the board of the first player */
 export const firstPlayerTokenPosition = (player: PlayerColor, players: PlayerColor[], me?: PlayerColor): XYCoordinates => {
   const board = paintBoardPosition(player, players, me)
@@ -100,7 +150,8 @@ const landscapes = [Landscape.Mountain, Landscape.Village, Landscape.Bamboo, Lan
 const objectiveColumnGap = gap / 2
 const leftColumnWidth = 2 * objectiveCardSize.width + objectiveColumnGap
 const tableLeft = -matSize.width / 2 - gap - leftColumnWidth
-const tableRight = sideColumnX + otherBoardSize.width / 2
+/** The other boards keep room on their right for the Paintbrush laid beside them (see paintbrushBesidePosition) */
+const tableRight = sideColumnX + otherBoardSize.width / 2 + otherBoardScale * (gap / 2 + paintbrushSize.height)
 const tableTop = -matSize.height / 2
 
 const objectiveCell = (index: number): XYCoordinates => ({
