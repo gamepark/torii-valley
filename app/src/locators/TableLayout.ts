@@ -6,7 +6,7 @@ import { XYCoordinates } from '@gamepark/rules-api'
 /**
  * The layout of the table, in cm (1 em = 1 cm of the real material, the images being at 100 px per cm).
  * It follows the table mockup v3: the bamboo mat with the 2 wheels in the middle, the player's own Paint board under it,
- * the other boards, smaller, gathered on the right, each with its player band on top; the Objectives, the Parchments and the Seals on the left.
+ * the other boards, smaller, gathered on the right, each with its player band on top; the Objectives in a row above the mat, the Parchments and the Seals on the left.
  *
  * Sizes include the 0.2 cm cardboard shadow drawn around the cut out pieces (see images/README.md).
  */
@@ -48,7 +48,7 @@ export const wheelCenterTileOffset = -0.62
 export const paintbrushPosition: XYCoordinates = { x: 9.5, y: 8.6 }
 
 /** The other players' boards are drawn smaller than the player's own board, as in the mockup */
-export const otherBoardScale = 0.55
+export const otherBoardScale = 0.75
 const otherBoardSize = { width: paintBoardSize.width * otherBoardScale, height: paintBoardSize.height * otherBoardScale }
 
 /** Height of the band glued on the top edge of each board, with the name, the timer and the Torii of the player */
@@ -59,10 +59,12 @@ export const bandHeight = 1.6
  * the boards of the next players, clockwise, are gathered in a column on the right of the mat, from top to bottom.
  * Each board has its band above it.
  */
+/** The right column starts as high as the Objective cards above the mat (see objectivePosition) */
+const objectiveOverlapRoom = 1.2
 /** Room on the left of each board for the Paintbrush laid beside it, standing (see paintbrushBesidePosition) */
 const paintbrushRoom = gap / 2 + paintbrushSize.height
 const sideColumnX = matSize.width / 2 + gap + paintbrushRoom * otherBoardScale + otherBoardSize.width / 2
-const topRowY = -matSize.height / 2 + bandHeight + otherBoardSize.height / 2
+const topRowY = -matSize.height / 2 - objectiveCardSize.height + objectiveOverlapRoom + bandHeight + otherBoardSize.height / 2
 const ownBoardY = matSize.height / 2 + gap + bandHeight + paintBoardSize.height / 2
 const seatPositions: XYCoordinates[] = [
   { x: 0, y: ownBoardY },
@@ -148,41 +150,41 @@ export const firstPlayerTokenPosition = (player: PlayerColor, players: PlayerCol
 }
 
 /**
- * The left column, as wide as 2 Objective cards: the 5 Objective cards in 2 columns, in the order of the rulebook
- * (Mountain, Village, Bamboo, Water, Cherry), the stack of Parchments in the last cell, and the Seals under them.
+ * The 5 Objective cards, which explain the scoring, in a row above the mat, in the order of the rulebook (Mountain,
+ * Village, Bamboo, Water, Cherry). They overlap the top edge of the mat, where the wheels leave it free.
  */
 const landscapes = [Landscape.Mountain, Landscape.Village, Landscape.Bamboo, Landscape.Water, Landscape.Cherry]
-const objectiveColumnGap = gap / 2
-const leftColumnWidth = 2 * objectiveCardSize.width + objectiveColumnGap
+const objectiveGap = 0.5
+const objectiveOverlap = objectiveOverlapRoom
+const objectiveRowY = -matSize.height / 2 - objectiveCardSize.height / 2 + objectiveOverlap
+
+export const objectivePosition = (landscape: Landscape): XYCoordinates => ({
+  x: (landscapes.indexOf(landscape) - (landscapes.length - 1) / 2) * (objectiveCardSize.width + objectiveGap),
+  y: objectiveRowY
+})
+
+const tableTop = objectiveRowY - objectiveCardSize.height / 2
+
+/** The left column: the stack of Parchments on top, then the Seals still available, 2 by 2 */
+const sealGap = 0.3
+const leftColumnWidth = 2 * sealSize.width + sealGap
 const tableLeft = -matSize.width / 2 - gap - leftColumnWidth
 /** The Seals and the Parchment straddle the right edge of the other boards (see playerTokenColumn) */
 const tableRight = sideColumnX + otherBoardSize.width / 2 + (sealSize.width / 2) * otherBoardScale
-const tableTop = -matSize.height / 2
 
-const objectiveCell = (index: number): XYCoordinates => ({
-  x: tableLeft + objectiveCardSize.width / 2 + (index % 2) * (objectiveCardSize.width + objectiveColumnGap),
-  y: tableTop + objectiveCardSize.height / 2 + Math.floor(index / 2) * (objectiveCardSize.height + gap)
-})
-
-export const objectivePosition = (landscape: Landscape): XYCoordinates => objectiveCell(landscapes.indexOf(landscape))
-
-export const parchmentStackPosition: XYCoordinates = objectiveCell(landscapes.length)
+export const parchmentStackPosition: XYCoordinates = { x: tableLeft + leftColumnWidth / 2, y: -matSize.height / 2 + parchmentDiameter / 2 }
 /** Each Parchment sits a bit higher than the one under it, so that the stack can be counted */
 export const parchmentShift = 0.15
 
-/** The Seals, under the Objectives: 3 on a first row, 2 under them */
-const sealTop = tableTop + 3 * objectiveCardSize.height + 3 * gap
-const sealGap = 0.3
+const sealTop = parchmentStackPosition.y + parchmentDiameter / 2 + gap
 export const sealPosition = (landscape: Landscape): XYCoordinates => {
   const index = landscapes.indexOf(landscape)
-  const row = Math.floor(index / 3)
-  const column = (index % 3) + row * 0.5
-  const rowWidth = 3 * sealSize.width + 2 * sealGap
-  const left = tableLeft + (leftColumnWidth - rowWidth) / 2
-  return { x: left + sealSize.width / 2 + column * (sealSize.width + sealGap), y: sealTop + sealSize.height / 2 + row * (sealSize.height + sealGap) }
+  const row = Math.floor(index / 2)
+  const column = index % 2 + (row === 2 ? 0.5 : 0)
+  return { x: tableLeft + sealSize.width / 2 + column * (sealSize.width + sealGap), y: sealTop + sealSize.height / 2 + row * (sealSize.height + sealGap) }
 }
 
-const tableBottom = Math.max(ownBoardY + paintBoardSize.height / 2, sealTop + 2 * sealSize.height + sealGap)
+const tableBottom = ownBoardY + paintBoardSize.height / 2
 
 /** The table holds every seat, even the empty ones, so that the layout does not change with the player count */
 export const tableBounds = () => {
