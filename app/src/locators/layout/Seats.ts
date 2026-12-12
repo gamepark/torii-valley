@@ -45,5 +45,5 @@ export const bandPlacement = (player: PLAYER_COLOR, players: PLAYER_COLOR[], me?
   const board = paintBoardPosition(player, players, me);
   const scale = paintBoardScale(player, players, me);
   const width = PAINT_BOARD_SIZE.width * scale;
-  return { x: board.x - half(width), y: board.y - half(PAINT_BOARD_SIZE.height * scale) - BAND_HEIGHT, width, small: scale !== 1 };
+  return { x: board.x - half(width), y: board.y - half(PAINT_BOARD_SIZE.height * scale) - BAND_HEIGHT, width };
 };

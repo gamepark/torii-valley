@@ -20,4 +20,4 @@ export const PAINTBRUSH_SIZE = { width: 13.05, height: 2.27 };
 export const GAP = 0.8;
 
 /** Height of the band glued on the top edge of each board, with the name, the timer and the Torii of the player */
-export const BAND_HEIGHT = 1.6;
+export const BAND_HEIGHT = 2.2;

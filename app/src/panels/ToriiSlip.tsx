@@ -62,13 +62,13 @@ const COLUMN_CSS = css`
 `;
 
 const POINTS_CSS = css`
-  font-size: 0.75em;
+  font-size: 1.05em;
   font-weight: 800;
   line-height: 1;
   margin-left: 0.15em;
 
   small {
-    font-size: 0.6em;
+    font-size: 0.65em;
     font-weight: 500;
     margin-left: 0.1em;
   }

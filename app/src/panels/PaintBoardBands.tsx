@@ -15,10 +15,10 @@ export const PaintBoardBands: FC = () => {
   return (
     <>
       {rules.players.map((player) => {
-        const { x, y, width, small } = bandPlacement(player, rules.players, me);
+        const { x, y, width } = bandPlacement(player, rules.players, me);
         return (
           <div key={player} css={ANCHOR_CSS} style={{ ...tablePosition({ x, y }), width: `${width}em` }}>
-            <PaintBoardBand player={player} small={small} />
+            <PaintBoardBand player={player} />
           </div>
         );
       })}

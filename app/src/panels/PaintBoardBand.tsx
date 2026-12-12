@@ -11,24 +11,26 @@ import { toriiCounts } from './ToriiCounts';
 import { ToriiSlip } from './ToriiSlip';
 
 /** The band of a player: the avatar, the name and the timer of the player, then their collection of Torii */
-export const PaintBoardBand: FC<{ player: PLAYER_COLOR; small: boolean }> = ({ player, small }) => {
+export const PaintBoardBand: FC<{ player: PLAYER_COLOR }> = ({ player }) => {
   const rules = useRules<ToriiValleyRules>()!;
   const name = usePlayerName(player);
   const active = rules.isTurnToPlay(player);
   const counts = toriiCounts(rules, player);
   return (
-    <div css={[BAND_CSS, small && SMALL_BAND_CSS, active && ACTIVE_CSS]} style={bandStyle(rules, player, small)}>
+    <div css={[BAND_CSS, active && ACTIVE_CSS]} style={bandStyle(rules, player)}>
       <Avatar playerId={player} css={AVATAR_CSS} />
-      <span css={NAME_CSS}>{name}</span>
-      <PlayerTimer playerId={player} css={TIMER_CSS} />
+      <span css={IDENTITY_CSS}>
+        <span css={NAME_CSS}>{name}</span>
+        <PlayerTimer playerId={player} css={TIMER_CSS} />
+      </span>
       <ToriiSlip counts={counts} />
     </div>
   );
 };
 
-const AVATAR_SIZE = 1.9;
+const AVATAR_SIZE = 2.6;
 /** The name starts a bit before the right edge of the avatar, which is round */
-const AVATAR_OVERLAP = 0.15;
+const AVATAR_OVERLAP = 0.2;
 
 const BAND_CSS = css`
   width: 100%;
@@ -45,14 +47,6 @@ const BAND_CSS = css`
   box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.35);
 `;
 
-/** Scale of the content of a smaller board's band (font size, in em): the band keeps its height */
-const SMALL_BAND = 0.8;
-
-const SMALL_BAND_CSS = css`
-  font-size: ${SMALL_BAND}em;
-  height: ${BAND_HEIGHT / SMALL_BAND}em;
-`;
-
 /** Whose turn it is: a golden halo around the band */
 const ACTIVE_CSS = css`
   box-shadow:
@@ -63,8 +57,8 @@ const ACTIVE_CSS = css`
 /** The avatar is larger than the band, and overflows its top left corner */
 const AVATAR_CSS = css`
   position: absolute;
-  left: -0.3em;
-  top: -0.45em;
+  left: -0.35em;
+  top: -0.55em;
   width: ${AVATAR_SIZE}em;
   height: ${AVATAR_SIZE}em;
   border-radius: 50%;
@@ -75,24 +69,29 @@ const AVATAR_CSS = css`
   z-index: 1;
 `;
 
-const NAME_CSS = css`
-  font-size: 0.75em;
-  font-weight: bold;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/** The name above the timer, so that the name keeps the width of the band */
+const IDENTITY_CSS = css`
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
   min-width: 0;
   flex-shrink: 1;
 `;
 
+const NAME_CSS = css`
+  font-size: 1.05em;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
 const TIMER_CSS = css`
-  font-size: 0.6em;
-  opacity: 0.85;
-  flex-shrink: 0;
+  font-size: 0.75em;
+  opacity: 0.9;
 `;
 
 /** The band takes the color of the player; the band of the first player keeps room on its right for the starting token */
-const bandStyle = (rules: ToriiValleyRules, player: PLAYER_COLOR, small: boolean): CSSProperties => {
+const bandStyle = (rules: ToriiValleyRules, player: PLAYER_COLOR): CSSProperties => {
   const firstPlayer = rules.material(MATERIAL_TYPE.FIRST_PLAYER_TOKEN).player(player).length > 0;
-  const room = FIRST_PLAYER_TOKEN_ROOM / (small ? SMALL_BAND : 1);
-  return { backgroundColor: PLAYER_COLORS[player], ...(firstPlayer && { paddingRight: `${room}em` }) };
+  return { backgroundColor: PLAYER_COLORS[player], ...(firstPlayer && { paddingRight: `${FIRST_PLAYER_TOKEN_ROOM}em` }) };
 };
