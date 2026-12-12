@@ -127,9 +127,9 @@ the refill, comes too late to reserve.
 
 ### `CHOOSE_SEAL`
 
-Legal moves: `moveItem` of a Seal of one of the 3 Landscapes of `SEAL_ROW` from `SEAL_SUPPLY` to `PLAYER_SEALS`. With
-no fitting Seal, the rule is skipped; with exactly one, it is taken automatically. Then `SEAL_ROW` is deleted and
-`END_OF_TURN`. See open question 2 on refusing a Seal.
+Legal moves: `moveItem` of a Seal of one of the 3 Landscapes of `SEAL_ROW` from `SEAL_SUPPLY` to `PLAYER_SEALS`, or a
+"pass" custom move, even when only one Seal fits ("vous pouvez", p. 6). Passing is final: that row gives no Seal later.
+With no fitting Seal, the rule is skipped. Then `SEAL_ROW` is deleted and `END_OF_TURN`.
 
 ### `END_OF_TURN`
 
@@ -151,7 +151,7 @@ stack is not empty; it wins the Paintbrush if it is available (open question 6).
   tuile"; "Choisissez un Sceau" / "X choisit un Sceau"; "Remplacez une tuile de votre Tableau" / "X remplace une tuile";
   `END_OF_TURN` shows the end of the turn.
 - Drag and drop from a wheel to the board; the open spaces are highlighted. The Paintbrush, Bamboo and Mountain Seals
-  need no button. A "Passer" button for the Mountain Seal.
+  need no button. A "Passer" button for the Mountain Seal and for the choice of a Seal.
 - `giveTime`: about 10 s for `MOUNTAIN_SEAL`, played out of turn.
 - Help dialogs: a later step, after the rules.
 
@@ -169,7 +169,7 @@ stack is not empty; it wins the Paintbrush if it is available (open question 6).
 - Refill: the last tile of a wheel taken, the other wheel not refilled; the bag too small to refill, to draw 3 (Village)
   or 4 (Cherry); a wheel left empty while the other one still has tiles (open question 8).
 - Parchment: right Landscape, wrong Landscape, empty stack.
-- Seal rows: 2 identical Landscapes, no fitting Seal left, one fitting Seal (automatic), the second Seal row; a Seal row
+- Seal rows: 2 identical Landscapes, no fitting Seal left, one fitting Seal, passing, the second Seal row; a Seal row
   completed by a Village or a reserved tile.
 - Mountain Seal: owned by the active Artist or by another one; won in the turn of a refill; a reserved tile never placed
   does not score.
@@ -186,8 +186,7 @@ with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre
 1. **Paintbrush timing. Settled by Damien:** taken with a Paintbrush tile, it stays protected on the board for one
    round. At the start of the owner's next turn it goes to the left of the board: still owned and usable, but another
    Artist can take it with a Paintbrush tile. Used on the owner's turn, on or beside the board, it goes back to the mat.
-2. **Refusing a Seal.** The rulebook says "vous pouvez". Taking a Seal never hurts and keeps it from the others, so we
-   propose no refusal (a dominated choice), noted as a deliberate deviation. Or a "Passer" button?
+2. **Refusing a Seal. Settled by Damien:** a "Passer" button, even when only one Seal fits; passing is final.
 3. **A Seal row with no fitting Seal left** gives nothing, even if a Seal comes back later.
 4. **Water Seal.** Two tiles only (no empty notch), never the centre tile: correct?
 5. **Mountain Seal.** Arrow tiles of the refilled wheel only, or also of the other wheel? We say the refilled wheel.
