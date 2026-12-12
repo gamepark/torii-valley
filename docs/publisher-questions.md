@@ -17,4 +17,4 @@ The rulebook says that the new tile of the Cherry Seal can win the Paintbrush "s
 be available in the centre of the table, but also beside the board of another Artist, who still owns it while anyone
 can take it with a Paintbrush tile (p. 5).
 
-**Question:** can the Cherry Seal take the Paintbrush from beside another Artist's board? Damien asks the author.
+**Current choice:** yes, as a Paintbrush tile can. Damien has asked the author to confirm.

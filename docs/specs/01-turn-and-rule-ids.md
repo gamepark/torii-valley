@@ -143,7 +143,7 @@ Cherry Seal, otherwise `endGame`. Otherwise the next Artist, clockwise, starts `
 On start: the tiles of the notches go back to the bag (the centre tile and a tile `ON_SEAL` stay), then 4 tiles are
 drawn to `DRAWN_TILES`. Legal moves: `moveItem` of a drawn tile onto a tile of the owner's board. The replaced tile and
 the 3 others are deleted (they do not score). The new tile wins the Parchment only if the Artist has none yet and the
-stack is not empty; it wins the Paintbrush if it is available (open question 6). The Artist loses neither. Then
+stack is not empty; it wins the Paintbrush if it is on the mat or beside any board, not `ON_BOARD` for another Artist (open question 6). The Artist loses neither. Then
 `endGame`.
 
 ## Display
@@ -194,8 +194,8 @@ with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre
    onto an empty notch: that would not be a swap of 2 tiles.
 5. **Mountain Seal. Settled by Damien:** one of the 2 arrow tiles of the refilled wheel only, also during another
    Artist's turn.
-6. **Cherry Seal, "le Pinceau s'il est disponible":** in the centre only, or also beside another Artist's board? Damien
-   asks the author. The 3 tiles not chosen are deleted (no effect, the bag is no longer used).
+6. **Cherry Seal, "le Pinceau s'il est disponible". Settled by Damien:** on the mat or beside any board, as for a
+   Paintbrush tile. The 3 tiles not chosen are deleted (no effect, the bag is no longer used).
 7. **Drawn tiles** (Village, Cherry). **Settled by Damien:** visible to everyone.
 8. **Empty bag. Settled by counting:** the game can never run out of tiles to take. 107 tiles can be taken (108 minus
    the centre one). A board holds 25 tiles below the top row, so an Artist places at most 26 tiles, the 26th on the top
