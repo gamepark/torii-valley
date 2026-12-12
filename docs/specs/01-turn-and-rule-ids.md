@@ -167,7 +167,7 @@ stack is not empty; it wins the Paintbrush if it is available (open question 6).
   Artist's board; a Paintbrush tile placed by the owner while it is beside their board puts it back on it; a Paintbrush
   tile taken with the Paintbrush gets it back.
 - Refill: the last tile of a wheel taken, the other wheel not refilled; the bag too small to refill, to draw 3 (Village)
-  or 4 (Cherry); wheels and bag empty (open question 8).
+  or 4 (Cherry); a wheel left empty while the other one still has tiles (open question 8).
 - Parchment: right Landscape, wrong Landscape, empty stack.
 - Seal rows: 2 identical Landscapes, no fitting Seal left, one fitting Seal (automatic), the second Seal row; a Seal row
   completed by a Village or a reserved tile.
@@ -194,8 +194,11 @@ with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre
 6. **Cherry Seal, "le Pinceau s'il est disponible":** in the centre only, or also beside another Artist's board? And the
    3 tiles not chosen are deleted (no effect, the bag is no longer used).
 7. **Drawn tiles** (Village, Cherry): hidden from the other players, or visible to all?
-8. **Empty bag.** If the bag cannot refill a wheel, we fill what we can. If both wheels and the bag are empty, the game
-   ends at the end of the round. The Village and Cherry Seals draw what is left.
+8. **Empty bag. Settled by counting:** the game can never run out of tiles to take. 107 tiles can be taken (108 minus
+   the centre one). A board holds 25 tiles below the top row, so an Artist places at most 26 tiles, the 26th on the top
+   row: at most 104 placements at 4 players. But the bag (89 tiles after the setup) can run dry near the end of a
+   4-player game: a wheel is then refilled with what is left, or stays empty, and the tiles are taken from the other
+   wheel. The Village Seal draws what is left and cannot be used with an empty bag.
 9. **Several Seals in one turn.** Village and a reserved tile replace the choice of a tile, so they exclude each other
    and the Paintbrush. Water then Bamboo, Paintbrush with Bamboo, Village with Bamboo, reserved tile with Bamboo:
    allowed.
