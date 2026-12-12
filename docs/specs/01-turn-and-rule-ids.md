@@ -51,7 +51,7 @@ Checked on the board image (`app/src/images/boards/`):
 | `VILLAGE_SEAL` | the Artist whose turn it is | Place 1 of the 3 tiles drawn from the bag |
 | `MOUNTAIN_SEAL` | the owner of the Mountain Seal | After a refill, reserve a tile or pass |
 | `CHOOSE_SEAL` | the Artist whose turn it is | Choose a Seal after completing a Seal row |
-| `END_OF_TURN` | nobody (rule moves only) | Next Artist, or the end of the game |
+| `END_OF_TURN` | the Artist whose turn it is | Confirm the end of the turn (undo is still possible until then) |
 | `CHERRY_SEAL` | the owner of the Cherry Seal | Replace a tile of their board with 1 of 4 drawn tiles |
 
 - `LOCATION_TYPE`, new values:
@@ -133,8 +133,10 @@ With no fitting Seal, the rule is skipped. Then `SEAL_ROW` is deleted and `END_O
 
 ### `END_OF_TURN`
 
-If a tile is on the top row of any board and the next Artist holds the starting token, the game ends: `CHERRY_SEAL` if
-an Artist owns the Cherry Seal, otherwise `endGame`. Otherwise the next Artist, clockwise, starts `PLACE_TILE`.
+Legal move: an "end my turn" custom move, played automatically by the app after about 10 s ("Terminer mon tour"). Until
+then the Artist can undo the moves of their turn, except a move that drew from the bag. Then, if a tile is on the top
+row of any board and the next Artist holds the starting token, the game ends: `CHERRY_SEAL` if an Artist owns the
+Cherry Seal, otherwise `endGame`. Otherwise the next Artist, clockwise, starts `PLACE_TILE`.
 
 ### `CHERRY_SEAL`
 
@@ -149,7 +151,7 @@ stack is not empty; it wins the Paintbrush if it is available (open question 6).
 - One header per `RULE_ID`, for the active Artist and for the others: "Choisissez une tuile" / "X choisit une tuile";
   "Choisissez une des 3 tuiles" / "X choisit une des 3 tuiles"; "Réservez une tuile ou passez" / "X peut réserver une
   tuile"; "Choisissez un Sceau" / "X choisit un Sceau"; "Remplacez une tuile de votre Tableau" / "X remplace une tuile";
-  `END_OF_TURN` shows the end of the turn.
+  "Terminer mon tour" button with its countdown / "X termine son tour".
 - Drag and drop from a wheel to the board; the open spaces are highlighted. The Paintbrush, Bamboo and Mountain Seals
   need no button. A "Passer" button for the Mountain Seal and for the choice of a Seal.
 - `giveTime`: about 10 s for `MOUNTAIN_SEAL`, played out of turn.
@@ -203,8 +205,6 @@ with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre
 9. **Several Seals in one turn. Settled by Damien:** Village and a reserved tile replace the choice of a tile, so they
    exclude each other and the Paintbrush. Water then Bamboo, Paintbrush with Bamboo, Village with Bamboo, reserved tile
    with Bamboo: allowed.
-10. **End-of-turn confirmation.** By default, Game Park forbids undoing a move once another player has become active.
-    Without an end-of-turn step, the placement starts the next Artist's turn at once and can never be undone. Panorama
-    and Looot work that way. The skill recommends a "Terminer mon tour" step, validated automatically after about 10 s,
-    so that a wrong drop can be undone. A placement that refilled a wheel can never be undone (it revealed tiles from
-    the bag). Waiting for Damien's choice.
+10. **End-of-turn confirmation. Settled by Damien:** as the Game Park guide recommends, a "Terminer mon tour" step,
+    validated automatically after about 10 s, so that a wrong drop can be undone. A placement that refilled a wheel
+    can never be undone (it revealed tiles from the bag).
