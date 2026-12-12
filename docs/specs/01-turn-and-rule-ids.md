@@ -1,0 +1,197 @@
+# 01 - The turn and the rule ids
+
+## Goal
+
+Fix the whole `RULE_ID` enum and the legal moves of every rule, so that the rules can then be coded batch by batch:
+
+1. the base turn: take an available tile around a wheel, place it on your Paint board, refill an empty wheel, end the
+   game when a top-row space is filled;
+2. the Paintbrush and the Parchment;
+3. the Seals, one by one;
+4. the end of the game and the scoring (the Objectives get their own spec, once the cards are transcribed).
+
+The wheels never turn: taking a tile leaves its notch empty, and an empty wheel is refilled.
+
+## Rules involved
+
+`app/public/rules-fr.pdf`:
+
+- p. 3, "Mise en place": the starting state (already coded).
+- p. 4, "Déroulement d'un tour de jeu", "Les roues": available tiles, refilling a wheel.
+- p. 5, "Règles de pose des tuiles", "Le Pinceau".
+- p. 6, "Les emplacements des plateaux Tableau", "Les jetons Parchemin", "Les jetons Sceau".
+- p. 7, "Effets des Sceaux", "Fin de partie", "Décompte des points".
+
+## The Paint board
+
+Checked on the board image (`app/src/images/boards/`):
+
+- 8 rows, `y` = 1 (bottom) to 8 (top, darker). Odd rows have 4 spaces (`x` = 0 to 3), even rows 3 (`x` = 0 to 2),
+  staggered: 28 spaces.
+- **Supports.** A space of row 1 needs none. Any other space has 2 supports:
+  - even row `(x, y)`: `(x, y - 1)` and `(x + 1, y - 1)`;
+  - odd row, middle `(1, y)` and `(2, y)`: `(x - 1, y - 1)` and `(x, y - 1)`;
+  - odd row, edges: the side of the board replaces the missing diagonal, and the tile 2 rows below in the same column
+    becomes the second support (p. 5, note and its illustration): `(0, y)` rests on `(0, y - 1)` and `(0, y - 2)`,
+    `(3, y)` on `(2, y - 1)` and `(3, y - 2)`.
+  
+  Without the Bamboo Seal, `(x, y - 2)` is always there when `(x, y - 1)` is, so the edges only need the tile above them
+  diagonally. The difference matters with the Bamboo Seal only.
+- **Seal rows:** rows 2 and 4 (the 3 spaces marked ≠).
+- **Parchment space:** row 6, `x = 1`.
+- **Top row:** row 8. A tile there triggers the end of the game.
+
+## Model
+
+- `RULE_ID` (replaces `THE_FIRST_STEP`):
+
+| Value | Active player | What happens |
+|-------|---------------|--------------|
+| `PLACE_TILE = 1` | the Artist whose turn it is | Take a tile and place it (the whole turn, see Flow) |
+| `VILLAGE_SEAL` | the Artist whose turn it is | Place 1 of the 3 tiles drawn from the bag |
+| `MOUNTAIN_SEAL` | the owner of the Mountain Seal | After a refill, reserve a tile or pass |
+| `CHOOSE_SEAL` | the Artist whose turn it is | Choose a Seal after completing a Seal row |
+| `END_OF_TURN` | nobody (rule moves only) | Next Artist, or the end of the game |
+| `CHERRY_SEAL` | the owner of the Cherry Seal | Replace a tile of their board with 1 of 4 drawn tiles |
+
+- `LOCATION_TYPE`, new values:
+  - `DRAWN_TILES`: the tiles drawn by the Village or the Cherry Seal. `player`: who drew them; `x`: their order
+    (`PositiveSequenceStrategy`). Visibility: open question 7.
+  - `ON_SEAL`: the tile reserved with the Mountain Seal, with `parent` = the Seal item (the tile lies on the Seal).
+- Existing locations used as they are: the Paintbrush of an Artist is `PLAYER_PAINTBRUSH` with
+  `id = PAINTBRUSH_PLACE.ON_BOARD` or `BESIDE_BOARD`; the free Paintbrush is `PAINTBRUSH_SPACE`.
+- `Memory`, written only for the time it is needed, then deleted:
+  - `TURN_ARTIST`: the Artist whose turn it is, while `MOUNTAIN_SEAL` interrupts their turn;
+  - `SEAL_ROW`: the Seal row the placed tile completed, until `CHOOSE_SEAL` is resolved.
+  
+  Everything else is computed from the state: the available tiles, the open spaces, the end of the game.
+- **Random draws.** The bag is hidden; a tile is drawn at random. The bag is shuffled after any tile goes back into it
+  (Village, Cherry), so that the next draw cannot be guessed. A move that draws from the bag cannot be undone.
+
+## Flow
+
+### `PLACE_TILE`
+
+Legal moves: `moveItem` of a Landscape tile onto an open space of the Artist's board (one drag from the wheel to the
+board). The tile can come from:
+
+- a notch of a wheel, if it is available: the notch an arrow points at (`x = 0` or the last one), or a notch next to an
+  empty notch;
+- any notch, if the Artist's Paintbrush is `ON_BOARD`: its use is deduced from the tile, no extra move;
+- `ON_SEAL`, the tile the Artist reserved with the Mountain Seal.
+
+The centre tile of the large wheel is never available, even with the Paintbrush ("autour d'une roue", p. 5).
+
+An open space is empty, and all its supports are present. With the Bamboo Seal, one support may be missing, never both,
+and never on the top row ("vous ne pouvez pas mettre fin à la partie de cette façon", p. 7). Its use is deduced from the
+space.
+
+Other moves of the same rule:
+
+- **Water Seal**, before the tile is taken: `moveItem` of a wheel tile onto another tile of the same wheel; the 2 tiles
+  swap. The Seal goes back to `SEAL_SUPPLY`, and the rule stays `PLACE_TILE`.
+- **Village Seal**: `moveItem` of the Seal to `SEAL_SUPPLY`, then `VILLAGE_SEAL`.
+
+Consequences of the placement, all triggered by the move itself, in this order:
+
+1. **Paintbrush used or released:** if the tile could only be taken with it, the Paintbrush goes back to
+   `PAINTBRUSH_SPACE`. Otherwise, if it was `ON_BOARD` for this Artist, it goes `BESIDE_BOARD`: they still own it.
+2. **Seals used:** the Bamboo Seal (one support missing) and the Mountain Seal (reserved tile placed) go back to
+   `SEAL_SUPPLY`.
+3. **Parchment:** a tile of the Landscape of the large wheel's centre tile on the Parchment space takes the top Parchment
+   of the stack, if any is left.
+4. **Paintbrush tile:** a Bamboo tile with a Paintbrush takes the Paintbrush `ON_BOARD` for the Artist, unless it is
+   `ON_BOARD` for another Artist. This comes after step 1, so a Paintbrush tile taken with the Paintbrush gets it back.
+5. **Seal row:** if the tile fills row 2 or 4 with 3 different Landscapes, write `SEAL_ROW`.
+6. **Refill:** if the wheel the tile came from is empty, draw tiles from the bag one by one into its notches, from
+   `x = 0` clockwise ("remplissez immédiatement", p. 4). If an Artist owns the Mountain Seal with no tile on it, write
+   `TURN_ARTIST` and go to `MOUNTAIN_SEAL`.
+7. Otherwise go to `CHOOSE_SEAL` if `SEAL_ROW` is written, else to `END_OF_TURN`.
+
+### `VILLAGE_SEAL`
+
+On start: draw 3 tiles from the bag to `DRAWN_TILES`. Legal moves: `moveItem` of one of them onto an open space. The 2
+others go back to the bag, then the consequences 1 to 5 of `PLACE_TILE` (no wheel was touched) and step 7.
+
+### `MOUNTAIN_SEAL`
+
+Legal moves: `moveItem` of one of the 2 arrow tiles of the refilled wheel to `ON_SEAL`, or a "pass" custom move. Then
+`TURN_ARTIST` is deleted and step 7 of `PLACE_TILE` resumes for that Artist. A Mountain Seal won in the same turn, after
+the refill, comes too late to reserve.
+
+### `CHOOSE_SEAL`
+
+Legal moves: `moveItem` of a Seal of one of the 3 Landscapes of `SEAL_ROW` from `SEAL_SUPPLY` to `PLAYER_SEALS`. With
+no fitting Seal, the rule is skipped; with exactly one, it is taken automatically. Then `SEAL_ROW` is deleted and
+`END_OF_TURN`. See open question 2 on refusing a Seal.
+
+### `END_OF_TURN`
+
+If a tile is on the top row of any board and the next Artist holds the starting token, the game ends: `CHERRY_SEAL` if
+an Artist owns the Cherry Seal, otherwise `endGame`. Otherwise the next Artist, clockwise, starts `PLACE_TILE`.
+
+### `CHERRY_SEAL`
+
+On start: the tiles of the notches go back to the bag (the centre tile and a tile `ON_SEAL` stay), then 4 tiles are
+drawn to `DRAWN_TILES`. Legal moves: `moveItem` of a drawn tile onto a tile of the owner's board. The replaced tile and
+the 3 others are deleted (they do not score). The new tile wins the Parchment only if the Artist has none yet and the
+stack is not empty; it wins the Paintbrush if it is available (open question 6). The Artist loses neither. Then
+`endGame`.
+
+## Display
+
+- One header per `RULE_ID`, for the active Artist and for the others: "Choisissez une tuile" / "X choisit une tuile";
+  "Choisissez une des 3 tuiles" / "X choisit une des 3 tuiles"; "Réservez une tuile ou passez" / "X peut réserver une
+  tuile"; "Choisissez un Sceau" / "X choisit un Sceau"; "Remplacez une tuile de votre Tableau" / "X remplace une tuile";
+  `END_OF_TURN` shows the end of the turn.
+- Drag and drop from a wheel to the board; the open spaces are highlighted. The Paintbrush, Bamboo and Mountain Seals
+  need no button. A "Passer" button for the Mountain Seal.
+- `giveTime`: about 10 s for `MOUNTAIN_SEAL`, played out of turn.
+- Help dialogs: a later step, after the rules.
+
+## Edge cases
+
+- First tile: only row 1 is open.
+- Available tiles: a full wheel (2 tiles), a wheel with holes (the neighbours of each empty notch), a wheel with 1 tile;
+  the centre tile never.
+- Supports: even row, odd row in the middle and on the edges; a missing support closes the space. With the Bamboo Seal:
+  one missing support is fine, two are not; an edge space over a hole left 2 rows below; never the top row.
+- Paintbrush: taken with a Paintbrush tile; used on the next turn on an unavailable tile; not used, it goes beside the
+  board (also on a Village or reserved-tile turn); taken from beside another board; never taken from another Artist's
+  board; a Paintbrush tile taken with the Paintbrush gets it back.
+- Refill: the last tile of a wheel taken, the other wheel not refilled; the bag too small to refill, to draw 3 (Village)
+  or 4 (Cherry); wheels and bag empty (open question 8).
+- Parchment: right Landscape, wrong Landscape, empty stack.
+- Seal rows: 2 identical Landscapes, no fitting Seal left, one fitting Seal (automatic), the second Seal row; a Seal row
+  completed by a Village or a reserved tile.
+- Mountain Seal: owned by the active Artist or by another one; won in the turn of a refill; a reserved tile never placed
+  does not score.
+- End: the trigger by the Artist before the first player ends at once; otherwise the round is finished; triggered by a
+  Village or a reserved tile.
+- Cherry Seal: the replaced tile was on the Parchment space; the Artist already has a Parchment.
+
+## Open questions
+
+For Damien; once confirmed as ambiguities, they go to `docs/publisher-questions.md`. Settled by the rulebook: the board
+geometry, the supports on the edges and the Bamboo Seal (p. 5, illustration: at least 1 of the 2 supports), reserving
+with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre tour").
+
+1. **Paintbrush timing.** "Si vous ne l'avez pas encore utilisé au début de votre prochain tour, retirez-le" contradicts
+   itself. Our reading: it can be used on the next turn only; if not used, it goes beside the board at the end of that
+   turn. Other readings: removed at the start of the turn after (it stays protected during the others' turns), or
+   removed at the start of the next turn but still usable until someone takes it.
+2. **Refusing a Seal.** The rulebook says "vous pouvez". Taking a Seal never hurts and keeps it from the others, so we
+   propose no refusal (a dominated choice), noted as a deliberate deviation. Or a "Passer" button?
+3. **A Seal row with no fitting Seal left** gives nothing, even if a Seal comes back later.
+4. **Water Seal.** Two tiles only (no empty notch), never the centre tile: correct?
+5. **Mountain Seal.** Arrow tiles of the refilled wheel only, or also of the other wheel? We say the refilled wheel.
+6. **Cherry Seal, "le Pinceau s'il est disponible":** in the centre only, or also beside another Artist's board? And the
+   3 tiles not chosen are deleted (no effect, the bag is no longer used).
+7. **Drawn tiles** (Village, Cherry): hidden from the other players, or visible to all?
+8. **Empty bag.** If the bag cannot refill a wheel, we fill what we can. If both wheels and the bag are empty, the game
+   ends at the end of the round. The Village and Cherry Seals draw what is left.
+9. **Several Seals in one turn.** Village and a reserved tile replace the choice of a tile, so they exclude each other
+   and the Paintbrush. Water then Bamboo, Paintbrush with Bamboo, Village with Bamboo, reserved tile with Bamboo:
+   allowed.
+10. **End-of-turn confirmation.** The skill suggests a "Terminer mon tour" button (automatic after a few seconds) so
+    that the placement can be undone. We propose no button: the placement can be undone until the next Artist plays.
