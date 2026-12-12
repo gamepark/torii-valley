@@ -72,12 +72,17 @@ Checked on the board image (`app/src/images/boards/`):
 
 ### `PLACE_TILE`
 
+On start: if the Artist's Paintbrush is `ON_BOARD`, it goes `BESIDE_BOARD` (the left of their board). It has been
+protected for a whole round; they still own it and can still use it, but another Artist can now take it with a
+Paintbrush tile (Damien's ruling, open question 1).
+
 Legal moves: `moveItem` of a Landscape tile onto an open space of the Artist's board (one drag from the wheel to the
 board). The tile can come from:
 
 - a notch of a wheel, if it is available: the notch an arrow points at (`x = 0` or the last one), or a notch next to an
   empty notch;
-- any notch, if the Artist's Paintbrush is `ON_BOARD`: its use is deduced from the tile, no extra move;
+- any notch, if the Artist owns the Paintbrush (`ON_BOARD` or `BESIDE_BOARD`): its use is deduced from the tile, no
+  extra move;
 - `ON_SEAL`, the tile the Artist reserved with the Mountain Seal.
 
 The centre tile of the large wheel is never available, even with the Paintbrush ("autour d'une roue", p. 5).
@@ -94,14 +99,15 @@ Other moves of the same rule:
 
 Consequences of the placement, all triggered by the move itself, in this order:
 
-1. **Paintbrush used or released:** if the tile could only be taken with it, the Paintbrush goes back to
-   `PAINTBRUSH_SPACE`. Otherwise, if it was `ON_BOARD` for this Artist, it goes `BESIDE_BOARD`: they still own it.
+1. **Paintbrush used:** if the tile could only be taken with it, the Paintbrush goes back to `PAINTBRUSH_SPACE` (the
+   mat), whether it was on or beside the board.
 2. **Seals used:** the Bamboo Seal (one support missing) and the Mountain Seal (reserved tile placed) go back to
    `SEAL_SUPPLY`.
 3. **Parchment:** a tile of the Landscape of the large wheel's centre tile on the Parchment space takes the top Parchment
    of the stack, if any is left.
-4. **Paintbrush tile:** a Bamboo tile with a Paintbrush takes the Paintbrush `ON_BOARD` for the Artist, unless it is
-   `ON_BOARD` for another Artist. This comes after step 1, so a Paintbrush tile taken with the Paintbrush gets it back.
+4. **Paintbrush tile:** a Bamboo tile with a Paintbrush takes the Paintbrush `ON_BOARD` for the Artist, from the mat
+   or from beside any board (theirs included), unless it is `ON_BOARD` for another Artist. This comes after step 1, so
+   a Paintbrush tile taken with the Paintbrush gets it back.
 5. **Seal row:** if the tile fills row 2 or 4 with 3 different Landscapes, write `SEAL_ROW`.
 6. **Refill:** if the wheel the tile came from is empty, draw tiles from the bag one by one into its notches, from
    `x = 0` clockwise ("remplissez immédiatement", p. 4). If an Artist owns the Mountain Seal with no tile on it, write
@@ -156,9 +162,10 @@ stack is not empty; it wins the Paintbrush if it is available (open question 6).
   the centre tile never.
 - Supports: even row, odd row in the middle and on the edges; a missing support closes the space. With the Bamboo Seal:
   one missing support is fine, two are not; an edge space over a hole left 2 rows below; never the top row.
-- Paintbrush: taken with a Paintbrush tile; used on the next turn on an unavailable tile; not used, it goes beside the
-  board (also on a Village or reserved-tile turn); taken from beside another board; never taken from another Artist's
-  board; a Paintbrush tile taken with the Paintbrush gets it back.
+- Paintbrush: taken with a Paintbrush tile; protected `ON_BOARD` until the owner's next turn starts, then `BESIDE_BOARD`;
+  used from the board or from beside it, it goes back to the mat; taken from beside another board, never from another
+  Artist's board; a Paintbrush tile placed by the owner while it is beside their board puts it back on it; a Paintbrush
+  tile taken with the Paintbrush gets it back.
 - Refill: the last tile of a wheel taken, the other wheel not refilled; the bag too small to refill, to draw 3 (Village)
   or 4 (Cherry); wheels and bag empty (open question 8).
 - Parchment: right Landscape, wrong Landscape, empty stack.
@@ -176,10 +183,9 @@ For Damien; once confirmed as ambiguities, they go to `docs/publisher-questions.
 geometry, the supports on the edges and the Bamboo Seal (p. 5, illustration: at least 1 of the 2 supports), reserving
 with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre tour").
 
-1. **Paintbrush timing.** "Si vous ne l'avez pas encore utilisé au début de votre prochain tour, retirez-le" contradicts
-   itself. Our reading: it can be used on the next turn only; if not used, it goes beside the board at the end of that
-   turn. Other readings: removed at the start of the turn after (it stays protected during the others' turns), or
-   removed at the start of the next turn but still usable until someone takes it.
+1. **Paintbrush timing. Settled by Damien:** taken with a Paintbrush tile, it stays protected on the board for one
+   round. At the start of the owner's next turn it goes to the left of the board: still owned and usable, but another
+   Artist can take it with a Paintbrush tile. Used on the owner's turn, on or beside the board, it goes back to the mat.
 2. **Refusing a Seal.** The rulebook says "vous pouvez". Taking a Seal never hurts and keeps it from the others, so we
    propose no refusal (a dominated choice), noted as a deliberate deviation. Or a "Passer" button?
 3. **A Seal row with no fitting Seal left** gives nothing, even if a Seal comes back later.

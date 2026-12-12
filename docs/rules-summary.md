@@ -36,7 +36,7 @@ When the last tile of a wheel is taken: refill it immediately, tile by tile cloc
 ### Paintbrush
 - Placing a Bamboo tile with a Paintbrush: take the Paintbrush token (if available) onto your Paint board.
 - While it is on your board, nobody can take it. On your turn, you may use it to take any tile around a wheel; it then goes back to the centre.
-- If it is not used at the start of your next turn, remove it from your board: you still own it, but another Artist can take it by placing a Paintbrush tile.
+- At the start of your next turn, it leaves your board and goes to its left: you still own it and may still use it, but another Artist can take it by placing a Paintbrush tile (Damien's ruling on an ambiguous sentence, see `docs/publisher-questions.md`).
 - End of the game: the owner of the Paintbrush scores 2 VP.
 
 ### Parchment
