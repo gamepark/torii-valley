@@ -56,7 +56,7 @@ Checked on the board image (`app/src/images/boards/`):
 
 - `LOCATION_TYPE`, new values:
   - `DRAWN_TILES`: the tiles drawn by the Village or the Cherry Seal. `player`: who drew them; `x`: their order
-    (`PositiveSequenceStrategy`). Visibility: open question 7.
+    (`PositiveSequenceStrategy`). Visible to everyone (open question 7).
   - `ON_SEAL`: the tile reserved with the Mountain Seal, with `parent` = the Seal item (the tile lies on the Seal).
 - Existing locations used as they are: the Paintbrush of an Artist is `PLAYER_PAINTBRUSH` with
   `id = PAINTBRUSH_PLACE.ON_BOARD` or `BESIDE_BOARD`; the free Paintbrush is `PAINTBRUSH_SPACE`.
@@ -187,19 +187,24 @@ with the Mountain Seal out of turn (only Water, Bamboo and Village say "à votre
    round. At the start of the owner's next turn it goes to the left of the board: still owned and usable, but another
    Artist can take it with a Paintbrush tile. Used on the owner's turn, on or beside the board, it goes back to the mat.
 2. **Refusing a Seal. Settled by Damien:** a "Passer" button, even when only one Seal fits; passing is final.
-3. **A Seal row with no fitting Seal left** gives nothing, even if a Seal comes back later.
-4. **Water Seal.** Two tiles only (no empty notch), never the centre tile: correct?
-5. **Mountain Seal.** Arrow tiles of the refilled wheel only, or also of the other wheel? We say the refilled wheel.
-6. **Cherry Seal, "le Pinceau s'il est disponible":** in the centre only, or also beside another Artist's board? And the
-   3 tiles not chosen are deleted (no effect, the bag is no longer used).
-7. **Drawn tiles** (Village, Cherry): hidden from the other players, or visible to all?
+3. **A Seal row with no fitting Seal left. Settled by Damien:** it gives nothing, even if a Seal comes back later.
+4. **Water Seal. Settled by Damien:** it swaps 2 tiles of the same wheel, never the centre tile. A tile cannot be moved
+   onto an empty notch: that would not be a swap of 2 tiles.
+5. **Mountain Seal. Settled by Damien:** one of the 2 arrow tiles of the refilled wheel only, also during another
+   Artist's turn.
+6. **Cherry Seal, "le Pinceau s'il est disponible":** in the centre only, or also beside another Artist's board? Damien
+   asks the author. The 3 tiles not chosen are deleted (no effect, the bag is no longer used).
+7. **Drawn tiles** (Village, Cherry). **Settled by Damien:** visible to everyone.
 8. **Empty bag. Settled by counting:** the game can never run out of tiles to take. 107 tiles can be taken (108 minus
    the centre one). A board holds 25 tiles below the top row, so an Artist places at most 26 tiles, the 26th on the top
    row: at most 104 placements at 4 players. But the bag (89 tiles after the setup) can run dry near the end of a
    4-player game: a wheel is then refilled with what is left, or stays empty, and the tiles are taken from the other
    wheel. The Village Seal draws what is left and cannot be used with an empty bag.
-9. **Several Seals in one turn.** Village and a reserved tile replace the choice of a tile, so they exclude each other
-   and the Paintbrush. Water then Bamboo, Paintbrush with Bamboo, Village with Bamboo, reserved tile with Bamboo:
-   allowed.
-10. **End-of-turn confirmation.** The skill suggests a "Terminer mon tour" button (automatic after a few seconds) so
-    that the placement can be undone. We propose no button: the placement can be undone until the next Artist plays.
+9. **Several Seals in one turn. Settled by Damien:** Village and a reserved tile replace the choice of a tile, so they
+   exclude each other and the Paintbrush. Water then Bamboo, Paintbrush with Bamboo, Village with Bamboo, reserved tile
+   with Bamboo: allowed.
+10. **End-of-turn confirmation.** By default, Game Park forbids undoing a move once another player has become active.
+    Without an end-of-turn step, the placement starts the next Artist's turn at once and can never be undone. Panorama
+    and Looot work that way. The skill recommends a "Terminer mon tour" step, validated automatically after about 10 s,
+    so that a wrong drop can be undone. A placement that refilled a wheel can never be undone (it revealed tiles from
+    the bag). Waiting for Damien's choice.
