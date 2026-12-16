@@ -63,6 +63,8 @@ Checked on the board image (`app/src/images/boards/`):
 - `Memory`, written only for the time it is needed, then deleted:
   - `TURN_ARTIST`: the Artist whose turn it is, while `MOUNTAIN_SEAL` interrupts their turn;
   - `SEAL_ROW`: the Seal row the placed tile completed, until `CHOOSE_SEAL` is resolved.
+  - `EMPTIED_WHEEL`: the wheel whose last tile is being taken, from the start of the move until the refill: only that
+    wheel is refilled (p. 4).
   
   Everything else is computed from the state: the available tiles, the open spaces, the end of the game.
 - **Random draws.** The bag is hidden; a tile is drawn at random. The bag is shuffled after any tile goes back into it

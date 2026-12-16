@@ -1,0 +1,59 @@
+import { XYCoordinates } from '@gamepark/rules-api';
+
+/**
+ * The spaces of a Paint board (docs/specs/01-turn-and-rule-ids.md, "The Paint board"): 8 rows, y = 1 at the bottom;
+ * odd rows have 4 spaces, even rows 3, staggered; x = 0 is the leftmost space of a row.
+ */
+export const PAINT_BOARD_ROWS = 8;
+
+/** A tile placed on the top row triggers the end of the game (rulebook page 7) */
+export const TOP_ROW = PAINT_BOARD_ROWS;
+
+const ROW_LENGTH = { odd: 4, even: 3 };
+const ROW_KINDS = 2;
+/** The bottom row rests on the board itself */
+const BOTTOM_ROW = 1;
+/** An edge space of an odd row rests on the tile 2 rows below it, in the same column (rulebook page 5, note) */
+const SAME_COLUMN_BELOW = 2;
+
+/** Row 1 is the bottom row, so the odd rows (4 spaces) alternate with the even ones (3 spaces) */
+export const isOddRow = (row: number) => row % ROW_KINDS === 1;
+
+/** Number of spaces of a row */
+export const getRowLength = (row: number): number => (isOddRow(row) ? ROW_LENGTH.odd : ROW_LENGTH.even);
+
+/** Every space of a board, from the bottom row to the top */
+export const getBoardSpaces = (): XYCoordinates[] =>
+  Array.from({ length: PAINT_BOARD_ROWS }, (_, index) => index + BOTTOM_ROW).flatMap((y) => Array.from({ length: getRowLength(y) }, (_, x) => ({ x, y })));
+
+/** The spaces under a space that must hold a tile before a tile can be placed on it (rulebook page 5) */
+export const getSupports = ({ x, y }: XYCoordinates): XYCoordinates[] => {
+  if (y === BOTTOM_ROW) return [];
+  const below = y - 1;
+  if (!isOddRow(y))
+    return [
+      { x, y: below },
+      { x: x + 1, y: below }
+    ];
+  const lastX = getRowLength(y) - 1;
+  if (x === 0)
+    return [
+      { x, y: below },
+      { x, y: y - SAME_COLUMN_BELOW }
+    ];
+  if (x === lastX)
+    return [
+      { x: x - 1, y: below },
+      { x, y: y - SAME_COLUMN_BELOW }
+    ];
+  return [
+    { x: x - 1, y: below },
+    { x, y: below }
+  ];
+};
+
+/** The empty spaces whose supports all hold a tile, given the spaces that hold a tile */
+export const getOpenSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {
+  const isFilled = (space: XYCoordinates) => filled.some(({ x, y }) => x === space.x && y === space.y);
+  return getBoardSpaces().filter((space) => !isFilled(space) && getSupports(space).every(isFilled));
+};

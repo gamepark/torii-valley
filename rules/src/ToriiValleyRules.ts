@@ -3,7 +3,8 @@ import { LOCATION_TYPE } from './material/LocationType';
 import { MATERIAL_TYPE } from './material/MaterialType';
 import { PLAYER_COLOR } from './PlayerColor';
 import { RULE_ID } from './rules/RuleId';
-import { TheFirstStepRule } from './rules/TheFirstStepRule';
+import { EndOfTurnRule } from './rules/EndOfTurnRule';
+import { PlaceTileRule } from './rules/PlaceTileRule';
 
 /** Seconds each player gets for each turn */
 const TURN_TIME = 60;
@@ -17,7 +18,8 @@ export class ToriiValleyRules
   implements TimeLimit<MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, PLAYER_COLOR>
 {
   public rules = {
-    [RULE_ID.THE_FIRST_STEP]: TheFirstStepRule
+    [RULE_ID.PLACE_TILE]: PlaceTileRule,
+    [RULE_ID.END_OF_TURN]: EndOfTurnRule
   };
 
   public locationsStrategies = {

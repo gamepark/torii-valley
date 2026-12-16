@@ -78,6 +78,6 @@ export class ToriiValleySetup extends MaterialGameSetup<PLAYER_COLOR, MATERIAL_T
   public start() {
     const firstPlayer = this.players[0];
     this.material(MATERIAL_TYPE.FIRST_PLAYER_TOKEN).createItem({ location: { type: LOCATION_TYPE.FIRST_PLAYER_TOKEN_SPACE, player: firstPlayer } });
-    this.startPlayerTurn(RULE_ID.THE_FIRST_STEP, firstPlayer);
+    this.startPlayerTurn(RULE_ID.PLACE_TILE, firstPlayer);
   }
 }

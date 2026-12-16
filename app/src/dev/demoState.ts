@@ -3,6 +3,7 @@ import { getTorii, LANDSCAPE_TILE } from '@gamepark/torii-valley/material/Landsc
 import { TORII_COLOR } from '@gamepark/torii-valley/material/ToriiColor';
 import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
 import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
+import { getBoardSpaces } from '@gamepark/torii-valley/material/PaintBoardSpace';
 import { PAINTBRUSH_PLACE } from '@gamepark/torii-valley/material/Paintbrush';
 import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
 import { randomInt, sample, shuffle } from 'es-toolkit';
@@ -15,9 +16,6 @@ const DEMO = {
   otherTiles: { min: 5, max: 13 },
   parchmentsWon: 2
 };
-/** The odd rows of a board have 4 spaces, the even rows 3 */
-const ROW_SPACES = { odd: 4, even: 3 };
-const ROW_KINDS = 2;
 /** The Seals won: the first winner gets 2 of them, the second winner 1 */
 const SEALS_WON = [
   { winner: 0, x: 0 },
@@ -49,16 +47,8 @@ const demoState = (game = 'torii-valley') => {
     const playerTiles = shuffle([...sameColor, ...others, ...taken.splice(0, 1)]);
     for (const tile of playerTiles) bag.splice(bag.indexOf(tile), 1);
     // Fill the board from the bottom row, row after row: each tile is then supported
-    let row = 1;
-    let x = 0;
-    for (const tile of playerTiles) {
-      tile.location = { type: LOCATION_TYPE.PAINT_BOARD_SPACE, player, x, y: row };
-      x++;
-      if (x === (row % ROW_KINDS ? ROW_SPACES.odd : ROW_SPACES.even)) {
-        row++;
-        x = 0;
-      }
-    }
+    const spaces = getBoardSpaces();
+    playerTiles.forEach((tile, index) => (tile.location = { type: LOCATION_TYPE.PAINT_BOARD_SPACE, player, ...spaces[index] }));
   }
 
   const paintbrush = state.items[MATERIAL_TYPE.PAINTBRUSH]![0];
