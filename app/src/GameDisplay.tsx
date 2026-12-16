@@ -3,6 +3,7 @@ import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-gam
 import { tableBounds } from './locators/layout/TableBounds';
 import { PaintBoardBands } from './panels/PaintBoardBands';
 import { IS_DEVELOPMENT } from './dev/isDevelopment';
+import { DeselectOnDrag } from './material/DeselectOnDrag';
 
 /** Room around the table (em): the header on top, and on the right a lane for the zoom buttons, so that they cover no board */
 const TABLE_MARGIN = { top: 7, left: 0, right: 7, bottom: 0 };
@@ -13,6 +14,7 @@ export function GameDisplay() {
       <GameTable {...tableBounds()} margin={TABLE_MARGIN} css={IS_DEVELOPMENT && TABLE_BORDER}>
         <GameTableNavigation css={ZOOM_CSS} />
         <PaintBoardBands />
+        <DeselectOnDrag />
         {IS_DEVELOPMENT && <DevToolsHub fabBottom="calc(5em)" />}
       </GameTable>
     </>

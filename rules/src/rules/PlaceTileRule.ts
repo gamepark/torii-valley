@@ -1,4 +1,4 @@
-import { getEnumValues, isMoveItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { getEnumValues, isMoveItemType, isSelectItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { getOpenSpaces } from '../material/PaintBoardSpace';
@@ -33,10 +33,21 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
   }
 
   public afterItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    if (isSelectItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move)) return move.selected === false ? [] : this._unselectOtherTiles(move.itemIndex);
     if (!isMoveItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move) || move.location.type !== LOCATION_TYPE.PAINT_BOARD_SPACE) return [];
     const emptiedWheel = this.remind<WHEEL | undefined>(MEMORY.EMPTIED_WHEEL);
     this.forget(MEMORY.EMPTIED_WHEEL);
     return [...(emptiedWheel != null ? this._refill(emptiedWheel) : []), this.startRule(RULE_ID.END_OF_TURN)];
+  }
+
+  /** Selecting a tile with a click (a local move of the app) deselects the one selected before */
+  private _unselectOtherTiles(selected: number): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    const tiles = this.material(MATERIAL_TYPE.LANDSCAPE_TILE);
+    return tiles
+      .selected()
+      .getIndexes()
+      .filter((index) => index !== selected)
+      .map((index) => tiles.index(index).unselectItem());
   }
 
   private get _boardTiles() {
