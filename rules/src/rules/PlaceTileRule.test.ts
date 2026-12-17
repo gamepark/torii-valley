@@ -1,23 +1,15 @@
-import { ItemMove, ItemMoveType, MaterialGame, MoveKind } from '@gamepark/rules-api';
+import { ItemMove, ItemMoveType, MoveKind } from '@gamepark/rules-api';
 import { describe, expect, it } from 'vitest';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { WHEEL } from '../material/Wheel';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { ToriiValleyRules } from '../ToriiValleyRules';
-import { ToriiValleySetup } from '../ToriiValleySetup';
 import { RULE_ID } from './RuleId';
+import { createGame, FIRST, Game, Location, notchIndex, tiles } from '../testing/TestGame';
 
-type Game = MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>;
-type Location = { type: LOCATION_TYPE; id?: number; player?: PLAYER_COLOR; x?: number; y?: number };
-
-const FIRST = PLAYER_COLOR.BLUE;
-const createGame = (): Game => new ToriiValleySetup().setup({ players: [{ id: PLAYER_COLOR.BLUE }, { id: PLAYER_COLOR.GREEN }] });
-const tiles = (game: Game) => game.items[MATERIAL_TYPE.LANDSCAPE_TILE]!;
 const indexesAt = (game: Game, type: LOCATION_TYPE, id?: number) =>
   tiles(game).flatMap((item, index) => (item.location.type === type && (id === undefined || item.location.id === id) ? [index] : []));
-const notchIndex = (game: Game, wheel: WHEEL, x: number) =>
-  tiles(game).findIndex(({ location }) => location.type === LOCATION_TYPE.WHEEL_NOTCH && location.id === wheel && location.x === x);
 const relocate = (game: Game, index: number, location: Location) => {
   tiles(game)[index].location = location;
 };

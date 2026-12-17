@@ -29,6 +29,7 @@ This repository adapts **Torii Valley** (La Vallée des Torī, Origames) to the 
 rules/src/                      # Server-side game logic (@gamepark/rules-api)
   ├── material/                 # MaterialType, LocationType, LandscapeTile (tile designs and counts)
   ├── rules/                    # RuleId and one *Rule.ts per phase
+  ├── testing/                  # Helpers shared by the unit tests (excluded from the build)
   ├── ToriiValleyRules.ts       # Main rules class
   ├── ToriiValleySetup.ts       # Initial game setup
   └── ToriiValleyOptions.ts     # OptionsSpecV2: option structure, no text

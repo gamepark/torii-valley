@@ -1,20 +1,9 @@
-import { MaterialGame } from '@gamepark/rules-api';
 import { describe, expect, it } from 'vitest';
-import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { WHEEL } from '../material/Wheel';
-import { PLAYER_COLOR } from '../PlayerColor';
 import { ToriiValleyRules } from '../ToriiValleyRules';
-import { ToriiValleySetup } from '../ToriiValleySetup';
-import { RULE_ID } from './RuleId';
+import { createGame, FIRST, Game, notchIndex, tiles } from '../testing/TestGame';
 
-type Game = MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>;
-
-const FIRST = PLAYER_COLOR.BLUE;
-const createGame = (): Game => new ToriiValleySetup().setup({ players: [{ id: PLAYER_COLOR.BLUE }, { id: PLAYER_COLOR.GREEN }] });
-const tiles = (game: Game) => game.items[MATERIAL_TYPE.LANDSCAPE_TILE]!;
-const notchIndex = (game: Game, wheel: WHEEL, x: number) =>
-  tiles(game).findIndex(({ location }) => location.type === LOCATION_TYPE.WHEEL_NOTCH && location.id === wheel && location.x === x);
 const play = (rules: ToriiValleyRules, move: Parameters<ToriiValleyRules['play']>[0]) => {
   const pending = [...rules.play(move)];
   while (pending.length) pending.unshift(...rules.play(pending.shift()!));

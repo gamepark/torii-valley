@@ -9,6 +9,9 @@ export const PAINT_BOARD_ROWS = 8;
 /** A tile placed on the top row triggers the end of the game (rulebook page 7) */
 export const TOP_ROW = PAINT_BOARD_ROWS;
 
+/** The space of a board that wins a Parchment, in row 6 (rulebook page 6) */
+export const PARCHMENT_SPACE: XYCoordinates = { x: 1, y: 6 };
+
 const ROW_LENGTH = { odd: 4, even: 3 };
 const ROW_KINDS = 2;
 /** The bottom row rests on the board itself */
@@ -16,7 +19,7 @@ const BOTTOM_ROW = 1;
 /** An edge space of an odd row rests on the tile 2 rows below it, in the same column (rulebook page 5, note) */
 const SAME_COLUMN_BELOW = 2;
 
-/** Row 1 is the bottom row, so the odd rows (4 spaces) alternate with the even ones (3 spaces) */
+/** Odd rows have 4 spaces and even rows 3 (row 1 is the bottom row) */
 export const isOddRow = (row: number) => row % ROW_KINDS === 1;
 
 /** Number of spaces of a row */
