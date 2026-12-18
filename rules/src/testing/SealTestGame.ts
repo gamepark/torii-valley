@@ -15,6 +15,8 @@ export type TileMove = ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>;
 
 export const PASS: CustomMove = { kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.PASS };
 export const END_TURN: CustomMove = { kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.END_TURN };
+/** "Use" pressed on the Water or Bamboo Seal */
+export const useSealMove = (landscape: LANDSCAPE): CustomMove => ({ kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.USE_SEAL, data: landscape });
 export const SEAL_SUPPLY: Location = { type: LOCATION_TYPE.SEAL_SUPPLY };
 
 export const indexesAt = (game: Game, type: LOCATION_TYPE, id?: number) =>

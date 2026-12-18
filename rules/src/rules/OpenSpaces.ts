@@ -5,9 +5,9 @@ import { MATERIAL_TYPE } from '../material/MaterialType';
 import { getBambooSpaces, getOpenSpaces } from '../material/PaintBoardSpace';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { RULE_ID } from './RuleId';
-import { Seals } from './Seals';
+import { SealActivation } from './SealActivation';
 
-/** The spaces of a Paint board where the Artist can place a tile, with the Bamboo Seal if they own it (rulebook page 5) */
+/** The spaces of a Paint board where the Artist can place a tile, with the Bamboo Seal once they turned it on (rulebook page 5) */
 export class OpenSpaces extends MaterialRulesPart<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID> {
   private _filled(player: PLAYER_COLOR): XYCoordinates[] {
     return this.material(MATERIAL_TYPE.LANDSCAPE_TILE)
@@ -19,8 +19,13 @@ export class OpenSpaces extends MaterialRulesPart<PLAYER_COLOR, MATERIAL_TYPE, L
 
   public of(player: PLAYER_COLOR): XYCoordinates[] {
     const filled = this._filled(player);
-    const bamboo = new Seals(this.game).owns(player, LANDSCAPE.BAMBOO) ? getBambooSpaces(filled) : [];
+    const bamboo = new SealActivation(this.game).isActive(player, LANDSCAPE.BAMBOO) ? getBambooSpaces(filled) : [];
     return [...getOpenSpaces(filled), ...bamboo];
+  }
+
+  /** Some space would open with the Bamboo Seal: it is worth turning on */
+  public hasBambooSpaces(player: PLAYER_COLOR): boolean {
+    return getBambooSpaces(this._filled(player)).length > 0;
   }
 
   /** The space needs the Bamboo Seal: one of its supports is missing */

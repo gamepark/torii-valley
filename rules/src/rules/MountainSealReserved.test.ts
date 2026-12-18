@@ -6,7 +6,18 @@ import { WHEEL } from '../material/Wheel';
 import { ToriiValleyRules } from '../ToriiValleyRules';
 import { RULE_ID } from './RuleId';
 import { createGame, FIRST, Game, notchIndex, playAll, SECOND, tiles } from '../testing/TestGame';
-import { fillSpaces, giveSeal, indexesAt, itemMoves, placeMove, prepareSealRow, reserve, sealLocation, SEAL_SUPPLY } from '../testing/SealTestGame';
+import {
+  fillSpaces,
+  giveSeal,
+  indexesAt,
+  itemMoves,
+  placeMove,
+  prepareSealRow,
+  reserve,
+  sealLocation,
+  SEAL_SUPPLY,
+  useSealMove
+} from '../testing/SealTestGame';
 
 describe('The Mountain Seal: the reserved tile', () => {
   const owned = (owner = FIRST, id?: LANDSCAPE_TILE, prepare?: (game: Game) => void) => {
@@ -55,6 +66,7 @@ describe('The Mountain Seal: the reserved tile', () => {
       fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]);
       giveSeal(prepared, LANDSCAPE.BAMBOO);
     });
+    playAll(rules, useSealMove(LANDSCAPE.BAMBOO));
     const spaces = itemMoves(rules)
       .filter((move) => move.itemIndex === tile)
       .map((move) => `${move.location.x},${move.location.y}`);

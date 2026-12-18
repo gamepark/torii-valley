@@ -1,4 +1,4 @@
-import { isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { CustomMove, isCustomMoveType, isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { LANDSCAPE } from '../material/Landscape';
@@ -7,10 +7,12 @@ import { WHEEL } from '../material/Wheel';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { AvailableTiles } from './AvailableTiles';
 import { isBoardPlacement } from './BoardPlacement';
+import { CUSTOM_MOVE_TYPE } from './CustomMoveType';
 import { MEMORY } from './Memory';
 import { OpenSpaces } from './OpenSpaces';
 import { PlacementEffects } from './PlacementEffects';
 import { RULE_ID } from './RuleId';
+import { SealActivation } from './SealActivation';
 import { Seals } from './Seals';
 import { TurnFlow } from './TurnFlow';
 
@@ -33,10 +35,25 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
     const tiles = new AvailableTiles(this.game).takeableBy(this.player);
     const reserved = seals.owns(this.player, LANDSCAPE.MOUNTAIN) ? seals.reservedTile.getIndexes() : [];
     const placeable = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).index([...tiles.getIndexes(), ...reserved]);
-    const placements = new OpenSpaces(this.game)
+    const openSpaces = new OpenSpaces(this.game);
+    const placements = openSpaces
       .of(this.player)
       .flatMap(({ x, y }) => placeable.moveItems({ type: LOCATION_TYPE.PAINT_BOARD_SPACE, player: this.player, x, y }));
-    return [...placements, ...this._waterSwaps(), ...this._villageSeal()];
+    const activation = new SealActivation(this.game);
+    const swaps = this._waterSwaps();
+    const usable = [...(swaps.length ? [LANDSCAPE.WATER] : []), ...(openSpaces.hasBambooSpaces(this.player) ? [LANDSCAPE.BAMBOO] : [])];
+    return [
+      ...placements,
+      ...(activation.isActive(this.player, LANDSCAPE.WATER) ? swaps : []),
+      ...activation.useMoves(this.player, usable),
+      ...this._villageSeal()
+    ];
+  }
+
+  /** "Use" turns on the power of the Water or Bamboo Seal: its moves are then offered */
+  public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    if (isCustomMoveType(CUSTOM_MOVE_TYPE.USE_SEAL)(move)) new SealActivation(this.game).activate(this.player, move.data);
+    return [];
   }
 
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
@@ -53,13 +70,14 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
     if (isMoveItemType(MATERIAL_TYPE.SEAL)(move) && this.material(MATERIAL_TYPE.SEAL).getItem(move.itemIndex).id === LANDSCAPE.VILLAGE)
       return [this.startRule(RULE_ID.VILLAGE_SEAL)];
     if (!isBoardPlacement(move)) return [];
+    new SealActivation(this.game).clear(this.player);
     const emptiedWheel = this.remind<WHEEL | undefined>(MEMORY.EMPTIED_WHEEL);
     const flow = new TurnFlow(this.game);
     if (emptiedWheel == null) return flow.continueTurn(this.player);
     return flow.refill(emptiedWheel, this.player);
   }
 
-  /** With the Water Seal, before taking a tile, the Artist swaps 2 tiles around the same wheel (rulebook page 7) */
+  /** With the Water Seal, before taking a tile, the Artist swaps 2 tiles around the same wheel (rulebook page 7), once they turned it on */
   private _waterSwaps(): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!new Seals(this.game).owns(this.player, LANDSCAPE.WATER)) return [];
     const notchTiles = new AvailableTiles(this.game).notchTiles();

@@ -13,7 +13,6 @@ import {
   customMoves,
   END_TURN,
   fillRows,
-  fillSpaces,
   giveSeal,
   indexesAt,
   itemMoves,
@@ -100,15 +99,6 @@ describe('The Village Seal: VILLAGE_SEAL', () => {
     expect(new Set(moves.map((move) => move.itemIndex))).toEqual(new Set(drawn(game)));
     for (const move of moves) expect(move.location).toMatchObject({ type: LOCATION_TYPE.PAINT_BOARD_SPACE, player: FIRST, y: 1 });
     expect(customMoves(rules)).toEqual([]);
-  });
-
-  it('offers the spaces opened by the Bamboo Seal', () => {
-    const game = withVillage(FIRST, (prepared) => {
-      fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]);
-      giveSeal(prepared, LANDSCAPE.BAMBOO);
-    });
-    const spaces = itemMoves(useVillage(game)).map((move) => `${move.location.x},${move.location.y}`);
-    expect(spaces).toContain('0,2');
   });
 
   it('places the tile, returns the 2 others to the bag, leaves the wheels alone and goes to END_OF_TURN', () => {

@@ -25,7 +25,7 @@ export class TileTargetDescription extends DropAreaDescription<PLAYER_COLOR, MAT
   public height = TILE_SIZE.height;
   public extraCss = TILE_TARGET_CSS;
 
-  /** Shown as soon as a tile is selected, not only during a drag */
+  /** Shown as soon as a tile is selected: tiles are never dragged */
   public highlight(): boolean {
     return true;
   }

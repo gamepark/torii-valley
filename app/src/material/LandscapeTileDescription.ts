@@ -20,6 +20,11 @@ export class LandscapeTileDescription extends TokenDescription<PLAYER_COLOR, MAT
   public transparency = true;
   public images = LANDSCAPE_TILE_IMAGES;
 
+  /** Moves are played by clicks only (playtest feedback): select the tile, then click its target */
+  public canDrag(): boolean {
+    return false;
+  }
+
   /** A click selects a tile the player can place (or deselects it): its open spaces are then shown to click on */
   public getShortClickLocalMove(context: Context) {
     const tile = context.rules.material(MATERIAL_TYPE.LANDSCAPE_TILE).index(context.index);

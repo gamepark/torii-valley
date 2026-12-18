@@ -4,15 +4,28 @@ import { WHEEL } from '../material/Wheel';
 import { ToriiValleyRules } from '../ToriiValleyRules';
 import { RULE_ID } from './RuleId';
 import { createGame, FIRST, Game, notchIndex, playAll, SECOND } from '../testing/TestGame';
-import { fillRows, fillSpaces, giveSeal, offeredSpaces, placeMove, sealLocation, SEAL_SUPPLY } from '../testing/SealTestGame';
+import {
+  customMoves,
+  fillRows,
+  fillSpaces,
+  giveSeal,
+  offeredSpaces,
+  placeMove,
+  returnSealMove,
+  sealLocation,
+  SEAL_SUPPLY,
+  useSealMove
+} from '../testing/SealTestGame';
 import { LOCATION_TYPE } from '../material/LocationType';
 
 const ROW_ONE = [0, 1, 2, 3].map((x) => ({ x, y: 1 }));
 const offered = (game: Game) => offeredSpaces(new ToriiValleyRules(game));
+/** The Bamboo Seal given to `owner`, then turned on by the active Artist (FIRST) */
 const withBamboo = (prepare: (game: Game) => void, owner = FIRST) => {
   const game = createGame();
   prepare(game);
   giveSeal(game, LANDSCAPE.BAMBOO, owner);
+  playAll(new ToriiValleyRules(game), useSealMove(LANDSCAPE.BAMBOO));
   return game;
 };
 const place = (game: Game, x: number, y: number) => {
@@ -76,6 +89,30 @@ describe('The Bamboo Seal: open spaces', () => {
   });
 });
 
+describe('The Bamboo Seal: "Use"', () => {
+  const owning = (prepare: (game: Game) => void) => {
+    const game = createGame();
+    prepare(game);
+    giveSeal(game, LANDSCAPE.BAMBOO);
+    return game;
+  };
+  const oneTile = (game: Game) => fillSpaces(game, FIRST, [{ x: 0, y: 1 }]);
+
+  it('opens no space with a missing support until the Artist presses "Use"', () => {
+    const game = owning(oneTile);
+    expect(offered(game).has('0,2')).toBe(false);
+    expect(customMoves(new ToriiValleyRules(game))).toEqual([useSealMove(LANDSCAPE.BAMBOO)]);
+  });
+
+  it('is not offered when it would open no space', () => {
+    expect(customMoves(new ToriiValleyRules(owning(() => {})))).toEqual([]);
+  });
+
+  it('is offered once: after "Use", it is gone', () => {
+    expect(customMoves(new ToriiValleyRules(withBamboo(oneTile)))).toEqual([]);
+  });
+});
+
 describe('The Bamboo Seal: use', () => {
   const prepare = (game: Game) => fillSpaces(game, FIRST, [{ x: 0, y: 1 }]);
 
@@ -90,5 +127,22 @@ describe('The Bamboo Seal: use', () => {
     const game = withBamboo(prepare);
     place(game, 1, 1);
     expect(sealLocation(game, LANDSCAPE.BAMBOO)).toMatchObject({ type: LOCATION_TYPE.PLAYER_SEALS, player: FIRST });
+  });
+});
+
+describe('The Bamboo Seal with the Village Seal', () => {
+  it('can be turned on to place a drawn tile on a space with a missing support', () => {
+    const game = createGame();
+    game.rule = { id: RULE_ID.PLACE_TILE, player: FIRST };
+    fillSpaces(game, FIRST, [{ x: 0, y: 1 }]);
+    giveSeal(game, LANDSCAPE.VILLAGE);
+    giveSeal(game, LANDSCAPE.BAMBOO);
+    const rules = new ToriiValleyRules(game);
+    playAll(rules, returnSealMove(rules, game, LANDSCAPE.VILLAGE));
+    expect(game.rule).toMatchObject({ id: RULE_ID.VILLAGE_SEAL });
+    expect(offered(game).has('0,2')).toBe(false);
+    expect(customMoves(rules)).toEqual([useSealMove(LANDSCAPE.BAMBOO)]);
+    playAll(rules, useSealMove(LANDSCAPE.BAMBOO));
+    expect(offered(game).has('0,2')).toBe(true);
   });
 });
