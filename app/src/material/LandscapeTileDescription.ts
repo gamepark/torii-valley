@@ -2,19 +2,14 @@ import { LANDSCAPE_TILE } from '@gamepark/torii-valley/material/LandscapeTile';
 import { LOCATION_TYPE } from '@gamepark/torii-valley/material/LocationType';
 import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
 import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
-import { css } from '@emotion/react';
 import { ItemContext, TokenDescription } from '@gamepark/react-game';
 import { MaterialItem } from '@gamepark/rules-api';
 import { LANDSCAPE_TILE_IMAGES } from '../images/TileImages';
 import { TILE_SIZE } from '../locators/layout/MaterialSizes';
 import { getTileMoves } from './SelectedTile';
+import { AVAILABLE_TILE_CSS, SELECTED_TILE_CSS } from './TileHighlight';
 
 type Context = ItemContext<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>;
-
-/** The glow around a selected tile, which follows its fan shape */
-const SELECTED_CSS = css`
-  filter: drop-shadow(0 0 0.3em gold) drop-shadow(0 0 0.15em gold);
-`;
 
 /** The fan shaped Landscape tiles, in reading direction (arc on top, point at the bottom): the image carries the shadow */
 export class LandscapeTileDescription extends TokenDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, LANDSCAPE_TILE> {
@@ -30,7 +25,10 @@ export class LandscapeTileDescription extends TokenDescription<PLAYER_COLOR, MAT
     return getTileMoves(context, context.index).length ? tile.selectItem() : undefined;
   }
 
+  /** Only a tile that can go on the board is outlined: a tile the Water Seal can only swap keeps the usual shine */
   public getItemExtraCss(item: MaterialItem<PLAYER_COLOR, LOCATION_TYPE, LANDSCAPE_TILE>, context: Context) {
-    return item.selected && getTileMoves(context, context.index).length ? SELECTED_CSS : undefined;
+    const moves = getTileMoves(context, context.index);
+    if (item.selected && moves.length) return SELECTED_TILE_CSS;
+    return moves.some((move) => move.location.type === LOCATION_TYPE.PAINT_BOARD_SPACE) ? AVAILABLE_TILE_CSS : undefined;
   }
 }
