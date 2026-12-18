@@ -25,10 +25,11 @@ export const SELECTED_TILE_CSS = css`
 
 /** Where a tile can go: the silhouette of a tile, filled and outlined, in place of the rectangle of the location */
 export const TILE_TARGET_CSS = css`
-  background: url(${TARGET_SHAPE}) center / 100% 100% no-repeat;
+  background: url('${TARGET_SHAPE}') center / 100% 100% no-repeat;
   cursor: pointer;
 
-  &:hover {
+  /* The framework lights the whole rectangle of the location on hover: only the silhouette is lit */
+  &&:hover {
     background-color: transparent;
     filter: brightness(1.2);
   }

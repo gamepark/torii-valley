@@ -25,6 +25,11 @@ export class TileTargetDescription extends DropAreaDescription<PLAYER_COLOR, MAT
   public height = TILE_SIZE.height;
   public extraCss = TILE_TARGET_CSS;
 
+  /** Shown as soon as a tile is selected, not only during a drag */
+  public highlight(): boolean {
+    return true;
+  }
+
   public getShortClickMove(location: Location<PLAYER_COLOR, LOCATION_TYPE>, context: MaterialContext<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>) {
     return getSelectedTileMoves(context).find((move) => isSameTarget(move.location, location));
   }
