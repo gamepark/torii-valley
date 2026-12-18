@@ -1,5 +1,11 @@
 import { css } from '@emotion/react';
-import TARGET_SHAPE from '../images/tiles/target.svg';
+import TARGET_SVG from '../images/tiles/target.svg';
+
+/**
+ * Vite inlines the small SVG as a data URL quoted with ' inside: Emotion writes url() with ' too, which would end the URL
+ * early, so the quotes are escaped.
+ */
+const TARGET_SHAPE = TARGET_SVG.replace(/'/g, '%27');
 
 /** The 2 lines of the outline of a tile that can be taken, in em (1 em is 1 cm on the table) */
 const OUTLINE = { width: 0.07, bright: '#ffd21f', dark: '#3a2608' };
