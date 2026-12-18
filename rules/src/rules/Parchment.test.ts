@@ -84,4 +84,22 @@ describe('The Parchment', () => {
     const won = game.items[MATERIAL_TYPE.PARCHMENT]!.filter(({ location }) => location.type === LOCATION_TYPE.PLAYER_PARCHMENT);
     expect(won.map(({ id }) => id)).toEqual([PARCHMENT.FIVE]);
   });
+
+  it('is not won by an Artist who already has a Parchment', () => {
+    const game = createGame();
+    fillBoardUpToRowFive(game);
+    game.items[MATERIAL_TYPE.PARCHMENT]![0].location = { type: LOCATION_TYPE.PLAYER_PARCHMENT, player: FIRST };
+    setTile(game, centerIndex(game), LANDSCAPE_TILE.WATER);
+    setTile(game, usual(game), LANDSCAPE_TILE.WATER);
+    const rules = new ToriiValleyRules(game);
+    playAll(
+      rules,
+      rules
+        .material(MATERIAL_TYPE.LANDSCAPE_TILE)
+        .index(usual(game))
+        .moveItem({ type: LOCATION_TYPE.PAINT_BOARD_SPACE, player: FIRST, ...PARCHMENT_SPACE })
+    );
+    expect(parchmentAt(game).filter(({ type }) => type === LOCATION_TYPE.PLAYER_PARCHMENT)).toHaveLength(1);
+    expect(game.rule).toMatchObject({ id: RULE_ID.END_OF_TURN, player: FIRST });
+  });
 });

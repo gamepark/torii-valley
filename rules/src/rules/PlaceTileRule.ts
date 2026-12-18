@@ -1,14 +1,18 @@
-import { isMoveItemType, isSelectItemType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
-import { getOpenSpaces } from '../material/PaintBoardSpace';
+import { LANDSCAPE } from '../material/Landscape';
 import { PAINTBRUSH_PLACE } from '../material/Paintbrush';
-import { WHEEL, WHEEL_NOTCHES } from '../material/Wheel';
+import { WHEEL } from '../material/Wheel';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { AvailableTiles } from './AvailableTiles';
+import { isBoardPlacement } from './BoardPlacement';
 import { MEMORY } from './Memory';
+import { OpenSpaces } from './OpenSpaces';
 import { PlacementEffects } from './PlacementEffects';
 import { RULE_ID } from './RuleId';
+import { Seals } from './Seals';
+import { TurnFlow } from './TurnFlow';
 
 /**
  * The Artist takes an available tile around a wheel and places it on an open space of their Paint board, in one move
@@ -25,47 +29,65 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
   }
 
   public getPlayerMoves(): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    const spaces = getOpenSpaces(this._boardTiles.getItems().map(({ location }) => ({ x: location.x!, y: location.y! })));
+    const seals = new Seals(this.game);
     const tiles = new AvailableTiles(this.game).takeableBy(this.player);
-    return spaces.flatMap(({ x, y }) => tiles.moveItems({ type: LOCATION_TYPE.PAINT_BOARD_SPACE, player: this.player, x, y }));
+    const reserved = seals.owns(this.player, LANDSCAPE.MOUNTAIN) ? seals.reservedTile.getIndexes() : [];
+    const placeable = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).index([...tiles.getIndexes(), ...reserved]);
+    const placements = new OpenSpaces(this.game)
+      .of(this.player)
+      .flatMap(({ x, y }) => placeable.moveItems({ type: LOCATION_TYPE.PAINT_BOARD_SPACE, player: this.player, x, y }));
+    return [...placements, ...this._waterSwaps(), ...this._villageSeal()];
   }
 
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!isMoveItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move)) return [];
-    const { type, id } = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).getItem(move.itemIndex).location;
-    if (type === LOCATION_TYPE.WHEEL_NOTCH && new AvailableTiles(this.game).notchTiles(id).length === 1) this.memorize(MEMORY.EMPTIED_WHEEL, id);
+    const { location } = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).getItem(move.itemIndex);
+    if (move.location.type === LOCATION_TYPE.WHEEL_NOTCH) return location.type === LOCATION_TYPE.WHEEL_NOTCH ? this._swap(location, move.location) : [];
     if (move.location.type !== LOCATION_TYPE.PAINT_BOARD_SPACE) return [];
+    if (location.type === LOCATION_TYPE.WHEEL_NOTCH && new AvailableTiles(this.game).notchTiles(location.id).length === 1)
+      this.memorize(MEMORY.EMPTIED_WHEEL, location.id);
     return new PlacementEffects(this.game).getEffects(move.itemIndex, move.location);
   }
 
   public afterItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    if (isSelectItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move)) return move.selected === false ? [] : this._unselectOtherTiles(move.itemIndex);
-    if (!isMoveItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move) || move.location.type !== LOCATION_TYPE.PAINT_BOARD_SPACE) return [];
+    if (isMoveItemType(MATERIAL_TYPE.SEAL)(move) && this.material(MATERIAL_TYPE.SEAL).getItem(move.itemIndex).id === LANDSCAPE.VILLAGE)
+      return [this.startRule(RULE_ID.VILLAGE_SEAL)];
+    if (!isBoardPlacement(move)) return [];
     const emptiedWheel = this.remind<WHEEL | undefined>(MEMORY.EMPTIED_WHEEL);
-    this.forget(MEMORY.EMPTIED_WHEEL);
-    return [...(emptiedWheel != null ? this._refill(emptiedWheel) : []), this.startRule(RULE_ID.END_OF_TURN)];
+    const flow = new TurnFlow(this.game);
+    if (emptiedWheel == null) return flow.continueTurn(this.player);
+    return flow.refill(emptiedWheel, this.player);
   }
 
-  /** Selecting a tile with a click (a local move of the app) deselects the one selected before */
-  private _unselectOtherTiles(selected: number): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    const tiles = this.material(MATERIAL_TYPE.LANDSCAPE_TILE);
-    return tiles
-      .selected()
-      .getIndexes()
-      .filter((index) => index !== selected)
-      .map((index) => tiles.index(index).unselectItem());
+  /** With the Water Seal, before taking a tile, the Artist swaps 2 tiles around the same wheel (rulebook page 7) */
+  private _waterSwaps(): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    if (!new Seals(this.game).owns(this.player, LANDSCAPE.WATER)) return [];
+    const notchTiles = new AvailableTiles(this.game).notchTiles();
+    return notchTiles.getItems().flatMap(({ location }) =>
+      notchTiles
+        .locationId(location.id)
+        .location((other) => other.x !== location.x)
+        .moveItems(location)
+    );
   }
 
-  private get _boardTiles() {
-    return this.material(MATERIAL_TYPE.LANDSCAPE_TILE).location(LOCATION_TYPE.PAINT_BOARD_SPACE).player(this.player);
+  /**
+   * The Water Seal goes back to the supply, then the tile at the target notch takes the place of the moved one. The Seal
+   * goes first: once it is no longer owned, that second move is not taken for another swap.
+   */
+  private _swap(
+    from: Location<PLAYER_COLOR, LOCATION_TYPE>,
+    to: Partial<Location<PLAYER_COLOR, LOCATION_TYPE>>
+  ): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    const seals = new Seals(this.game);
+    if (!seals.owns(this.player, LANDSCAPE.WATER)) return [];
+    const other = new AvailableTiles(this.game).notchTiles(to.id).location((location) => location.x === to.x);
+    return [seals.returnToSupply(LANDSCAPE.WATER), other.moveItem(from)];
   }
 
-  /** The emptied wheel is refilled from the bag, one tile per notch, from notch 0 (an arrow) clockwise (rulebook page 4) */
-  private _refill(wheel: WHEEL): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    const bag = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).location(LOCATION_TYPE.BAG);
-    return bag
-      .getIndexes()
-      .slice(0, WHEEL_NOTCHES[wheel])
-      .map((index, x) => bag.index(index).moveItem({ type: LOCATION_TYPE.WHEEL_NOTCH, id: wheel, x }));
+  /** With the Village Seal, instead of taking a tile around a wheel, the Artist draws 3 tiles from the bag (rulebook page 7) */
+  private _villageSeal(): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    if (this.material(MATERIAL_TYPE.LANDSCAPE_TILE).location(LOCATION_TYPE.BAG).length === 0) return [];
+    return new Seals(this.game).owned(this.player, LANDSCAPE.VILLAGE).moveItems({ type: LOCATION_TYPE.SEAL_SUPPLY });
   }
 }

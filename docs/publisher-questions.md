@@ -18,3 +18,14 @@ be available in the centre of the table, but also beside the board of another Ar
 can take it with a Paintbrush tile (p. 5).
 
 **Current choice:** yes, as a Paintbrush tile can. Damien has asked the author to confirm.
+
+## The Bamboo Seal on the left and right columns (p. 5 and 7)
+
+The rulebook says that the side of the board supports the tiles of the outer columns, so that "2 tuiles suffisent" (p. 5,
+note): its illustration ticks the tile diagonally below and the tile 2 rows below in the same column. The Bamboo Seal
+allows "1 tuile de soutien en moins" (p. 7), and its illustrations tick one tile diagonally below and the tile 2 rows
+below. Neither says whether, on an outer column, the missing tile may be the one diagonally below, with only the tile 2
+rows below left.
+
+**Current choice:** yes. Either of the 2 tiles may be missing, as the side of the board then plays the part of the
+missing diagonal tile, which matches the Bamboo illustrations. Damien to confirm.

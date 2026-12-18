@@ -27,7 +27,7 @@ const assertInvariants = (game: Game) => {
   const tiles = game.items[MATERIAL_TYPE.LANDSCAPE_TILE]!;
   expect(tiles).toHaveLength(TILE_TOTAL);
   const places = tiles
-    .filter(({ location }) => location.type === LOCATION_TYPE.PAINT_BOARD_SPACE || location.type === LOCATION_TYPE.WHEEL_NOTCH)
+    .filter(({ location, quantity }) => quantity !== 0 && (location.type === LOCATION_TYPE.PAINT_BOARD_SPACE || location.type === LOCATION_TYPE.WHEEL_NOTCH))
     .map(({ location }) => `${location.type}/${location.player}/${location.id}/${location.x}/${location.y}`);
   expect(new Set(places).size).toBe(places.length);
 };

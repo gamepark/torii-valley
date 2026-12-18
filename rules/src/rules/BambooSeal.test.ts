@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+import { LANDSCAPE } from '../material/Landscape';
+import { WHEEL } from '../material/Wheel';
+import { ToriiValleyRules } from '../ToriiValleyRules';
+import { RULE_ID } from './RuleId';
+import { createGame, FIRST, Game, notchIndex, playAll, SECOND } from '../testing/TestGame';
+import { fillRows, fillSpaces, giveSeal, offeredSpaces, placeMove, sealLocation, SEAL_SUPPLY } from '../testing/SealTestGame';
+import { LOCATION_TYPE } from '../material/LocationType';
+
+const ROW_ONE = [0, 1, 2, 3].map((x) => ({ x, y: 1 }));
+const offered = (game: Game) => offeredSpaces(new ToriiValleyRules(game));
+const withBamboo = (prepare: (game: Game) => void, owner = FIRST) => {
+  const game = createGame();
+  prepare(game);
+  giveSeal(game, LANDSCAPE.BAMBOO, owner);
+  return game;
+};
+const place = (game: Game, x: number, y: number) => {
+  const rules = new ToriiValleyRules(game);
+  playAll(rules, placeMove(rules, notchIndex(game, WHEEL.LARGE, 0), FIRST, { x, y }));
+};
+
+describe('The Bamboo Seal: open spaces', () => {
+  it('opens the spaces with one support missing over a single tile of row 1: (0,2), and the edge (0,3) on the side and (0,1)', () => {
+    const game = withBamboo((prepared) => fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]));
+    expect(offered(game)).toEqual(new Set(['1,1', '2,1', '3,1', '0,2', '0,3']));
+  });
+
+  it('opens nothing more on an empty board: both supports are missing', () => {
+    expect(offered(withBamboo(() => {}))).toEqual(new Set(ROW_ONE.map(({ x, y }) => `${x},${y}`)));
+  });
+
+  it('does not open a space with both supports missing', () => {
+    const game = withBamboo((prepared) => fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]));
+    expect(offered(game).has('1,2')).toBe(false);
+    expect(offered(game).has('2,2')).toBe(false);
+  });
+
+  it('opens an edge space over a hole left 2 rows below (rulebook page 5, note)', () => {
+    const prepare = (game: Game) => {
+      fillSpaces(
+        game,
+        FIRST,
+        [1, 2, 3].map((x) => ({ x, y: 1 }))
+      );
+      fillSpaces(
+        game,
+        FIRST,
+        [0, 1, 2].map((x) => ({ x, y: 2 }))
+      );
+    };
+    expect(offered(withBamboo(prepare)).has('0,3')).toBe(true);
+    const plain = createGame();
+    prepare(plain);
+    expect(offered(plain).has('0,3')).toBe(false);
+  });
+
+  it('never opens the top row with a missing support', () => {
+    const prepare = (game: Game) => {
+      fillRows(game, FIRST, 6);
+      fillSpaces(game, FIRST, [{ x: 0, y: 7 }]);
+    };
+    const spaces = offered(withBamboo(prepare));
+    expect(spaces.has('1,7')).toBe(true);
+    expect([...spaces].filter((space) => space.endsWith(',8'))).toEqual([]);
+  });
+
+  it('opens the top row when both supports are present, as without the Seal', () => {
+    const spaces = offered(withBamboo((prepared) => fillRows(prepared, FIRST, 7)));
+    expect([...spaces].filter((space) => space.endsWith(',8')).length).toBeGreaterThan(0);
+  });
+
+  it('is not offered to an Artist who does not own it', () => {
+    const game = withBamboo((prepared) => fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]), SECOND);
+    expect(offered(game).has('0,2')).toBe(false);
+  });
+});
+
+describe('The Bamboo Seal: use', () => {
+  const prepare = (game: Game) => fillSpaces(game, FIRST, [{ x: 0, y: 1 }]);
+
+  it('goes back to the supply when a tile is placed on a space with a missing support', () => {
+    const game = withBamboo(prepare);
+    place(game, 0, 2);
+    expect(sealLocation(game, LANDSCAPE.BAMBOO)).toEqual(SEAL_SUPPLY);
+    expect(game.rule).toMatchObject({ id: RULE_ID.END_OF_TURN, player: FIRST });
+  });
+
+  it('is kept when a tile is placed on a normal space', () => {
+    const game = withBamboo(prepare);
+    place(game, 1, 1);
+    expect(sealLocation(game, LANDSCAPE.BAMBOO)).toMatchObject({ type: LOCATION_TYPE.PLAYER_SEALS, player: FIRST });
+  });
+});

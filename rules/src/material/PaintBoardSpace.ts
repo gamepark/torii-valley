@@ -55,8 +55,23 @@ export const getSupports = ({ x, y }: XYCoordinates): XYCoordinates[] => {
   ];
 };
 
+/** The Seal rows: 3 different Landscapes on one of them win a Seal (rulebook page 6) */
+const SEAL_ROW = { lower: 2, upper: 4 };
+export const SEAL_ROWS = [SEAL_ROW.lower, SEAL_ROW.upper];
+
+const isIn = (spaces: XYCoordinates[]) => (space: XYCoordinates) => spaces.some(({ x, y }) => x === space.x && y === space.y);
+
 /** The empty spaces whose supports all hold a tile, given the spaces that hold a tile */
 export const getOpenSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {
-  const isFilled = (space: XYCoordinates) => filled.some(({ x, y }) => x === space.x && y === space.y);
+  const isFilled = isIn(filled);
   return getBoardSpaces().filter((space) => !isFilled(space) && getSupports(space).every(isFilled));
+};
+
+/**
+ * The empty spaces only the Bamboo Seal opens: one of their 2 supports is missing, never both, and never on the top row,
+ * so that the Seal cannot end the game (rulebook page 7)
+ */
+export const getBambooSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {
+  const isFilled = isIn(filled);
+  return getBoardSpaces().filter((space) => space.y !== TOP_ROW && !isFilled(space) && getSupports(space).filter((support) => !isFilled(support)).length === 1);
 };

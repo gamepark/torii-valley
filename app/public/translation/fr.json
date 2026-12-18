@@ -1,7 +1,15 @@
 {
-  "header.place-tile.you": "Placez une tuile d’une roue sur votre Tableau",
+  "header.place-tile.you": "Prenez une tuile et placez-la sur votre Tableau",
   "header.place-tile": "{player} choisit une tuile",
+  "header.village-seal.you": "Placez une des 3 tuiles piochées sur votre Tableau",
+  "header.village-seal": "{player} choisit une des 3 tuiles piochées",
+  "header.mountain-seal.you": "Réservez une tuile sur votre Sceau Montagne ou <pass>Passer</pass>",
+  "header.mountain-seal": "{player} peut réserver une tuile sur son Sceau Montagne",
+  "header.choose-seal.you": "Choisissez un Sceau ou <pass>Passer</pass>",
+  "header.choose-seal": "{player} choisit un Sceau",
   "header.end-of-turn.you": "<end>Terminer mon tour</end>",
   "header.end-of-turn": "{player} termine son tour",
+  "header.cherry-seal.you": "Remplacez une tuile de votre Tableau par une des 4 tuiles piochées",
+  "header.cherry-seal": "{player} remplace une tuile de son Tableau",
   "slip.points": "pts"
 }

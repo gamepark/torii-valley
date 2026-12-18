@@ -26,3 +26,9 @@ export const getSelectedTileMoves = (context: Context): TileMove[] =>
     .selected()
     .getIndexes()
     .flatMap((index) => getTileMoves(context, index));
+
+/** The locations of a given type where the tile selected with a click can go */
+export const getSelectedTileTargets = (context: Context, type: LOCATION_TYPE) =>
+  getSelectedTileMoves(context)
+    .map((move) => move.location)
+    .filter((location) => location.type === type);

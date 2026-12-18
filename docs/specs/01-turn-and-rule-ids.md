@@ -63,8 +63,9 @@ Checked on the board image (`app/src/images/boards/`):
 - `Memory`, written only for the time it is needed, then deleted:
   - `TURN_ARTIST`: the Artist whose turn it is, while `MOUNTAIN_SEAL` interrupts their turn;
   - `SEAL_ROW`: the Seal row the placed tile completed, until `CHOOSE_SEAL` is resolved.
-  - `EMPTIED_WHEEL`: the wheel whose last tile is being taken, from the start of the move until the refill: only that
-    wheel is refilled (p. 4).
+  - `EMPTIED_WHEEL`: the wheel whose last tile was placed: only that wheel is refilled (p. 4). Written when the tile is
+    placed, kept until `MOUNTAIN_SEAL` is resolved (its arrow tiles are the ones it can reserve), otherwise deleted
+    with the refill.
   
   Everything else is computed from the state: the available tiles, the open spaces, the end of the game.
 - **Random draws.** The bag is hidden; a tile is drawn at random. The bag is shuffled after any tile goes back into it
@@ -111,9 +112,10 @@ Consequences of the placement, all triggered by the move itself, in this order:
    or from beside any board (theirs included), unless it is `ON_BOARD` for another Artist. This comes after step 1, so
    a Paintbrush tile taken with the Paintbrush gets it back.
 5. **Seal row:** if the tile fills row 2 or 4 with 3 different Landscapes, write `SEAL_ROW`.
-6. **Refill:** if the wheel the tile came from is empty, draw tiles from the bag one by one into its notches, from
-   `x = 0` clockwise ("remplissez immédiatement", p. 4). If an Artist owns the Mountain Seal with no tile on it, write
-   `TURN_ARTIST` and go to `MOUNTAIN_SEAL`.
+6. **Refill** (`TurnFlow`): if `EMPTIED_WHEEL` is written, draw tiles from the bag one by one into its notches, from
+   `x = 0` clockwise ("remplissez immédiatement", p. 4). If anything was refilled, an Artist owns the Mountain Seal and
+   no tile lies on it, write `TURN_ARTIST` and go to `MOUNTAIN_SEAL`. With an empty bag nothing is refilled, so
+   `MOUNTAIN_SEAL` is skipped and `EMPTIED_WHEEL` is deleted.
 7. Otherwise go to `CHOOSE_SEAL` if `SEAL_ROW` is written, else to `END_OF_TURN`.
 
 ### `VILLAGE_SEAL`
@@ -124,7 +126,7 @@ others go back to the bag, then the consequences 1 to 5 of `PLACE_TILE` (no whee
 ### `MOUNTAIN_SEAL`
 
 Legal moves: `moveItem` of one of the 2 arrow tiles of the refilled wheel to `ON_SEAL`, or a "pass" custom move. Then
-`TURN_ARTIST` is deleted and step 7 of `PLACE_TILE` resumes for that Artist. A Mountain Seal won in the same turn, after
+`TURN_ARTIST` and `EMPTIED_WHEEL` are deleted, and step 7 of `PLACE_TILE` resumes for that Artist. A Mountain Seal won in the same turn, after
 the refill, comes too late to reserve.
 
 ### `CHOOSE_SEAL`

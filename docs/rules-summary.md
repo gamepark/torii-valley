@@ -48,7 +48,7 @@ Completing 3 different Landscapes on a Seal row (rows 2 and/or 4, marked spaces)
 matching one of those 3 Landscapes. Max 2 Seals per game. Single use, returned to the centre after use.
 - Water: before choosing, swap 2 tiles on the same wheel.
 - Bamboo: place a tile with 1 support fewer; forbidden to end the game.
-- Mountain: when a wheel is refilled, reserve an available tile (arrow) on the Seal; place it later instead of taking a tile.
+- Mountain: when a wheel is refilled (not when the bag is empty), reserve an available tile (arrow) on the Seal; place it later instead of taking a tile.
 - Village: instead of taking a tile, draw 3 tiles from the bag, place 1, return the other 2.
 - Cherry Blossom: end-of-game effect, never returned to the centre. Put the wheels' tiles back in the bag, draw 4, choose 1, replace a tile of your board with it (the replaced tile does not score). It can win the Paintbrush/a Parchment, it cannot lose them.
 

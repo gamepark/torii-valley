@@ -1,10 +1,12 @@
 import { CustomMove, isCustomMoveType, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { LANDSCAPE } from '../material/Landscape';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { TOP_ROW } from '../material/PaintBoardSpace';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { CUSTOM_MOVE_TYPE } from './CustomMoveType';
 import { RULE_ID } from './RuleId';
+import { Seals } from './Seals';
 
 /**
  * The Artist confirms the end of their turn. Then the next Artist plays, unless the game ends: a tile is on the top row
@@ -17,7 +19,10 @@ export class EndOfTurnRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
 
   public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!isCustomMoveType(CUSTOM_MOVE_TYPE.END_TURN)(move)) return [];
-    if (this._isLastTurn) return [this.endGame()];
+    if (this._isLastTurn) {
+      const cherryOwner = new Seals(this.game).ownerOf(LANDSCAPE.CHERRY);
+      return [cherryOwner === undefined ? this.endGame() : this.startPlayerTurn(RULE_ID.CHERRY_SEAL, cherryOwner)];
+    }
     return [this.startPlayerTurn(RULE_ID.PLACE_TILE, this.nextPlayer)];
   }
 

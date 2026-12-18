@@ -7,8 +7,20 @@ import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
 import { getSelectedTileMoves } from '../material/SelectedTile';
 import { TILE_SIZE } from './layout/MaterialSizes';
 
-/** An open space of the player's board, shown while a tile is selected: a click places the selected tile there */
-export class PaintBoardSpaceDescription extends DropAreaDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> {
+/** The targets are told apart by these fields only: a move location may carry others, such as a rotation */
+const isSameTarget = (target: Partial<Location<PLAYER_COLOR, LOCATION_TYPE>>, location: Location<PLAYER_COLOR, LOCATION_TYPE>) =>
+  target.type === location.type &&
+  target.id === location.id &&
+  target.player === location.player &&
+  target.x === location.x &&
+  target.y === location.y &&
+  target.parent === location.parent;
+
+/**
+ * Where the tile selected with a click can go, shown while it is selected: a space of the player's board, or a notch of
+ * the same wheel with the Water Seal. A click plays that move.
+ */
+export class TileTargetDescription extends DropAreaDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE> {
   public width = TILE_SIZE.width;
   public height = TILE_SIZE.height;
   /** The fan shape of a tile (a half ellipse, arc on top), lit in gold like the selected tile */
@@ -24,8 +36,6 @@ export class PaintBoardSpaceDescription extends DropAreaDescription<PLAYER_COLOR
   }
 
   public getShortClickMove(location: Location<PLAYER_COLOR, LOCATION_TYPE>, context: MaterialContext<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>) {
-    return getSelectedTileMoves(context).find(
-      (move) => move.location.x === location.x && move.location.y === location.y && move.location.player === location.player
-    );
+    return getSelectedTileMoves(context).find((move) => isSameTarget(move.location, location));
   }
 }
