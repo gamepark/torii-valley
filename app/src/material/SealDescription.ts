@@ -6,9 +6,11 @@ import { ItemContext, TokenDescription } from '@gamepark/react-game';
 import { isMoveItemType, MaterialMove } from '@gamepark/rules-api';
 import { SEAL_IMAGES } from '../images/TokenImages';
 import { SEAL_SIZE } from '../locators/layout/MaterialSizes';
+import { SealHelp } from '../help/SealHelp';
 
 /** A Seal, cut out along its die line: its image carries the shadow, so it is declared with the full size of the image */
 export class SealDescription extends TokenDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, LANDSCAPE> {
+  public help = SealHelp;
   public width = SEAL_SIZE.width;
   public height = SEAL_SIZE.height;
   public transparency = true;

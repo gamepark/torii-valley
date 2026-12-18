@@ -10,7 +10,7 @@ confirmed by Damien.
 - 108 Landscape tiles, 5 Landscapes: Bamboo, Cherry Blossom, Mountain, Water, Village. 24 tiles per Landscape, except the Village (12). Each of the 5 Torii colours appears 7 times (35 Torii), and so does the Paintbrush (7 Bamboo tiles). Exact count per design: `LANDSCAPE_TILE_COUNT` in `rules/src/material/LandscapeTile.ts` (given by the publisher).
 - 24 Paper tiles (variant, not in V1).
 - 2 wheels (1 large, 1 small), each with notches and 2 arrows; the large one has a central space. SOLO side on the large wheel. The large wheel has 11 notches, the small one 7; the 2 arrows point at notch 0 and at the last notch.
-- 16 Objective cards (A, B or C for each of the 5 Landscapes; +1?). **[TO CHECK] exact text of each card: to transcribe from the physical cards.**
+- 15 Objective cards (A, B or C for each of the 5 Landscapes); the 16th card of the box is the Torii scoring reminder. Texts transcribed from the card images in `app/public/translation/fr.json` (`help.objective.<id>`, id = `OBJECTIVE_CARD` in `rules/src/material/ObjectiveCard.ts`, e.g. `help.objective.11` = Mountain A).
 - 5 Seal tokens (one per Landscape), 4 Parchment tokens (5, 4, 4, 3), 1 Paintbrush token, 1 starting token, 1 bag.
 
 ## Setup
@@ -58,7 +58,7 @@ same number of turns (if the trigger is the player to the right of the first pla
 
 ## Scoring
 - Parchment (5/4/3), Paintbrush +2
-- Objectives of the 5 Landscapes (cards A/B/C) **[TO CHECK] text of each card**
+- Objectives of the 5 Landscapes (cards A/B/C): texts in `app/public/translation/fr.json` (`help.objective.*`); **[TO CHECK] scoring rules of each card, to confirm in the scoring batch**
 - Torii: sets of different colours, each Torii in one set only. 1→0, 2→2, 3→4, 4→7, 5→10.
 - Tie: most Torii, then the owner of the Paintbrush, then a shared victory.
 

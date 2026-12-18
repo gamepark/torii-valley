@@ -8,11 +8,13 @@ import { LANDSCAPE_TILE_IMAGES } from '../images/TileImages';
 import { TILE_SIZE } from '../locators/layout/MaterialSizes';
 import { getTileMoves } from './SelectedTile';
 import { AVAILABLE_TILE_CSS, SELECTED_TILE_CSS } from './TileHighlight';
+import { TileHelp } from '../help/TileHelp';
 
 type Context = ItemContext<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>;
 
 /** The fan shaped Landscape tiles, in reading direction (arc on top, point at the bottom): the image carries the shadow */
 export class LandscapeTileDescription extends TokenDescription<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, LANDSCAPE_TILE> {
+  public help = TileHelp;
   public width = TILE_SIZE.width;
   public height = TILE_SIZE.height;
   public transparency = true;

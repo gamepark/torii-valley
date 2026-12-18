@@ -37,6 +37,7 @@ app/src/                        # Client-side React UI (@gamepark/react-game)
   ├── material/Material.ts      # Visual descriptions (sizes, images)
   ├── locators/                 # Positions on the table (anchors in layout/)
   ├── headers/                  # One header per RuleId
+  ├── help/                     # Help dialog of each material, opened from its Description's `help`
   └── images/                   # Assets, lossless WebP (table/ holds the background and the bamboo mat)
 app/public/
   ├── translation/*.json        # Game texts, one file per locale
