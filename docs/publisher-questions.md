@@ -28,4 +28,4 @@ below. Neither says whether, on an outer column, the missing tile may be the one
 rows below left.
 
 **Current choice:** yes. Either of the 2 tiles may be missing, as the side of the board then plays the part of the
-missing diagonal tile, which matches the Bamboo illustrations. Damien to confirm.
+missing diagonal tile, which matches the Bamboo illustrations. Confirmed by Damien: either of the 2 tiles may be missing.

@@ -90,7 +90,8 @@ board). The tile can come from:
 
 The centre tile of the large wheel is never available, even with the Paintbrush ("autour d'une roue", p. 5).
 
-An open space is empty, and all its supports are present. With the Bamboo Seal, one support may be missing, never both,
+An open space is empty, and all its supports are present. With the Bamboo Seal, one support may be missing, never both
+(on an edge, either the diagonal tile or the tile 2 rows below: Damien's ruling, see `docs/publisher-questions.md`),
 and never on the top row ("vous ne pouvez pas mettre fin à la partie de cette façon", p. 7). Its use is deduced from the
 space.
 

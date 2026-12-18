@@ -69,7 +69,8 @@ export const getOpenSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {
 
 /**
  * The empty spaces only the Bamboo Seal opens: one of their 2 supports is missing, never both, and never on the top row,
- * so that the Seal cannot end the game (rulebook page 7)
+ * so that the Seal cannot end the game (rulebook page 7). On an edge, either support may be missing: the diagonal tile or
+ * the tile 2 rows below (Damien's ruling, docs/publisher-questions.md).
  */
 export const getBambooSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {
   const isFilled = isIn(filled);
