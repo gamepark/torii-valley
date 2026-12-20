@@ -46,6 +46,7 @@ take the highest remaining Parchment. Another Landscape: nothing.
 ### Seals
 Completing 3 different Landscapes on a Seal row (rows 2 and/or 4, marked spaces): take an available Seal
 matching one of those 3 Landscapes. Max 2 Seals per game. Single use, returned to the centre after use.
+- Water and Bamboo: the owner turns the power on with "Use"; the Seal goes back to the centre only when the power is actually used (Damien's ruling, see `docs/publisher-questions.md`).
 - Water: before choosing, swap 2 tiles on the same wheel.
 - Bamboo: place a tile with 1 support fewer; forbidden to end the game.
 - Mountain: when a wheel is refilled (not when the bag is empty), reserve an available tile (arrow) on the Seal; place it later instead of taking a tile.

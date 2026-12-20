@@ -1,11 +1,10 @@
-import { CustomMove, isCustomMoveType, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { CustomMove, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LANDSCAPE } from '../material/Landscape';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { BagTiles } from './BagTiles';
 import { isBoardPlacement } from './BoardPlacement';
-import { CUSTOM_MOVE_TYPE } from './CustomMoveType';
 import { OpenSpaces } from './OpenSpaces';
 import { PlacementEffects } from './PlacementEffects';
 import { RULE_ID } from './RuleId';
@@ -38,8 +37,7 @@ export class VillageSealRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE,
 
   /** The Bamboo Seal can still be turned on to place a drawn tile */
   public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    if (isCustomMoveType(CUSTOM_MOVE_TYPE.USE_SEAL)(move)) new SealActivation(this.game).activate(this.player, move.data);
-    return [];
+    return new SealActivation(this.game).useSeal(this.player, move);
   }
 
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {

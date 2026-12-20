@@ -7,7 +7,7 @@ import { PLAYER_COLOR } from '../PlayerColor';
 import { RULE_ID } from './RuleId';
 import { SealActivation } from './SealActivation';
 
-/** The spaces of a Paint board where the Artist can place a tile, with the Bamboo Seal once they turned it on (rulebook page 5) */
+/** The spaces of a Paint board where the Artist can place a tile, with the Bamboo Seal once they turned it on (rulebook pages 5 and 6) */
 export class OpenSpaces extends MaterialRulesPart<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID> {
   private _filled(player: PLAYER_COLOR): XYCoordinates[] {
     return this.material(MATERIAL_TYPE.LANDSCAPE_TILE)

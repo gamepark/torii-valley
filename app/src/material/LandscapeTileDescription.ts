@@ -6,7 +6,7 @@ import { ItemContext, TokenDescription } from '@gamepark/react-game';
 import { MaterialItem } from '@gamepark/rules-api';
 import { LANDSCAPE_TILE_IMAGES } from '../images/TileImages';
 import { TILE_SIZE } from '../locators/layout/MaterialSizes';
-import { getTileMoves } from './SelectedTile';
+import { getSwapWithSelectedTile, getTileMoves } from './SelectedTile';
 import { AVAILABLE_TILE_CSS, SELECTED_TILE_CSS } from './TileHighlight';
 import { TileHelp } from '../help/TileHelp';
 
@@ -23,6 +23,11 @@ export class LandscapeTileDescription extends TokenDescription<PLAYER_COLOR, MAT
   /** Moves are played by clicks only (playtest feedback): select the tile, then click its target */
   public canDrag(): boolean {
     return false;
+  }
+
+  /** With the Water Seal, a click on another tile of the wheel swaps it with the selected tile */
+  public getShortClickMove(context: Context) {
+    return getSwapWithSelectedTile(context, context.index);
   }
 
   /** A click selects a tile the player can place (or deselects it): its open spaces are then shown to click on */

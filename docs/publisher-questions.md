@@ -29,3 +29,15 @@ rows below left.
 
 **Current choice:** yes. Either of the 2 tiles may be missing, as the side of the board then plays the part of the
 missing diagonal tile, which matches the Bamboo illustrations. Confirmed by Damien: either of the 2 tiles may be missing.
+
+## The Water and Bamboo Seals: used only when the Artist chooses to (p. 6-7)
+
+The rulebook says each Seal is used once and then goes back to the centre, but not how an Artist shows that they use
+the Water or the Bamboo Seal. On the table, the Artist simply announces it.
+
+**Current choice:** the owner of the Water or Bamboo Seal turns its power on by pressing "Use" beside it, at any moment
+of their turn before placing their tile. Until then, the Water swaps and the spaces with a missing support are not
+offered. The Seal goes back to the centre only when its power is actually used: a Water swap, or a tile placed on a
+space with a missing support. A Seal turned on and not used is kept for a later turn. The Bamboo Seal can also be used
+for a tile drawn with the Village Seal or for the tile reserved on the Mountain Seal. Damien's ruling after a playtest;
+it does not change the rules, only how the choice is made.

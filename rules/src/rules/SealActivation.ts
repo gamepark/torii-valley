@@ -1,4 +1,4 @@
-import { MaterialMove, MaterialRulesPart } from '@gamepark/rules-api';
+import { CustomMove, isCustomMoveType, MaterialMove, MaterialRulesPart } from '@gamepark/rules-api';
 import { LANDSCAPE } from '../material/Landscape';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
@@ -23,6 +23,12 @@ export class SealActivation extends MaterialRulesPart<PLAYER_COLOR, MATERIAL_TYP
     return usable
       .filter((landscape) => seals.owns(player, landscape) && !this.isActive(player, landscape))
       .map((landscape) => this.customMove(CUSTOM_MOVE_TYPE.USE_SEAL, landscape));
+  }
+
+  /** Turns on the Seal named by a "Use" move, and ignores any other custom move. Returns no move: the rule offers the Seal's moves in getPlayerMoves. */
+  public useSeal(player: PLAYER_COLOR, move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
+    if (isCustomMoveType(CUSTOM_MOVE_TYPE.USE_SEAL)(move)) this.activate(player, move.data);
+    return [];
   }
 
   public activate(player: PLAYER_COLOR, landscape: LANDSCAPE): void {

@@ -1,4 +1,4 @@
-import { CustomMove, isCustomMoveType, isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { CustomMove, isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { LANDSCAPE } from '../material/Landscape';
@@ -7,7 +7,6 @@ import { WHEEL } from '../material/Wheel';
 import { PLAYER_COLOR } from '../PlayerColor';
 import { AvailableTiles } from './AvailableTiles';
 import { isBoardPlacement } from './BoardPlacement';
-import { CUSTOM_MOVE_TYPE } from './CustomMoveType';
 import { MEMORY } from './Memory';
 import { OpenSpaces } from './OpenSpaces';
 import { PlacementEffects } from './PlacementEffects';
@@ -52,8 +51,7 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
 
   /** "Use" turns on the power of the Water or Bamboo Seal: its moves are then offered */
   public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    if (isCustomMoveType(CUSTOM_MOVE_TYPE.USE_SEAL)(move)) new SealActivation(this.game).activate(this.player, move.data);
-    return [];
+    return new SealActivation(this.game).useSeal(this.player, move);
   }
 
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
@@ -77,7 +75,7 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
     return flow.refill(emptiedWheel, this.player);
   }
 
-  /** With the Water Seal, before taking a tile, the Artist swaps 2 tiles around the same wheel (rulebook page 7), once they turned it on */
+  /** With the Water Seal, before taking a tile, the Artist swaps 2 tiles around the same wheel (rulebook page 6), once they turned it on */
   private _waterSwaps(): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!new Seals(this.game).owns(this.player, LANDSCAPE.WATER)) return [];
     const notchTiles = new AvailableTiles(this.game).notchTiles();

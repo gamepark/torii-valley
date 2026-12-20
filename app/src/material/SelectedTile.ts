@@ -17,7 +17,7 @@ export const getTileMoves = (context: Context, tileIndex: number): TileMove[] =>
         .filter((move) => move.itemIndex === tileIndex);
 
 /**
- * The legal moves of the tile the player selected with a click (click-then-target, instead of a drag): the targets are
+ * The legal moves of the tile the player selected with a click (select, then click a target): the targets are
  * then shown and clickable. Only a tile that still has a move counts, so a tile placed while selected is ignored.
  */
 export const getSelectedTileMoves = (context: Context): TileMove[] =>
@@ -32,3 +32,14 @@ export const getSelectedTileTargets = (context: Context, type: LOCATION_TYPE) =>
   getSelectedTileMoves(context)
     .map((move) => move.location)
     .filter((location) => location.type === type);
+
+/**
+ * With the Water Seal, the move that swaps the selected tile with another tile of its wheel. That tile covers its own
+ * notch, so the click lands on the tile rather than on the target below it: the tile plays the swap itself.
+ */
+export const getSwapWithSelectedTile = (context: Context, tileIndex: number) => {
+  const { location } = context.rules.material(MATERIAL_TYPE.LANDSCAPE_TILE).getItem(tileIndex);
+  return getSelectedTileMoves(context).find(
+    (move) => move.location.type === LOCATION_TYPE.WHEEL_NOTCH && move.location.id === location.id && move.location.x === location.x
+  );
+};
