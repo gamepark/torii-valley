@@ -1,4 +1,4 @@
-import { CustomMove, ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { ItemMove, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LANDSCAPE } from '../material/Landscape';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
@@ -35,20 +35,14 @@ export class VillageSealRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE,
     return [...placements, ...new SealActivation(this.game).useMoves(this.player, usable)];
   }
 
-  /** The Bamboo Seal can still be turned on to place a drawn tile */
-  public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    return new SealActivation(this.game).useSeal(this.player, move);
-  }
-
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!isBoardPlacement(move)) return [];
-    return new PlacementEffects(this.game).getEffects(move.itemIndex, move.location);
+    return [...new SealActivation(this.game).clear(this.player), ...new PlacementEffects(this.game).getEffects(move.itemIndex, move.location)];
   }
 
   /** The other drawn tiles go back to the bag, which is shuffled so that the next draw cannot be guessed */
   public afterItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!isBoardPlacement(move)) return [];
-    new SealActivation(this.game).clear(this.player);
     return [...new BagTiles(this.game).returnAndShuffle(this._drawnTiles), ...new TurnFlow(this.game).continueTurn(this.player)];
   }
 

@@ -5,7 +5,7 @@ import { ToriiValleyRules } from '../ToriiValleyRules';
 import { RULE_ID } from './RuleId';
 import { createGame, FIRST, Game, notchIndex, playAll, SECOND } from '../testing/TestGame';
 import {
-  customMoves,
+  sealUseMoves,
   fillRows,
   fillSpaces,
   giveSeal,
@@ -25,7 +25,7 @@ const withBamboo = (prepare: (game: Game) => void, owner = FIRST) => {
   const game = createGame();
   prepare(game);
   giveSeal(game, LANDSCAPE.BAMBOO, owner);
-  playAll(new ToriiValleyRules(game), useSealMove(LANDSCAPE.BAMBOO));
+  playAll(new ToriiValleyRules(game), useSealMove(game, LANDSCAPE.BAMBOO));
   return game;
 };
 const place = (game: Game, x: number, y: number) => {
@@ -101,15 +101,15 @@ describe('The Bamboo Seal: "Use"', () => {
   it('opens no space with a missing support until the Artist presses "Use"', () => {
     const game = owning(oneTile);
     expect(offered(game).has('0,2')).toBe(false);
-    expect(customMoves(new ToriiValleyRules(game))).toEqual([useSealMove(LANDSCAPE.BAMBOO)]);
+    expect(sealUseMoves(new ToriiValleyRules(game))).toEqual([useSealMove(game, LANDSCAPE.BAMBOO)]);
   });
 
   it('is not offered when it would open no space', () => {
-    expect(customMoves(new ToriiValleyRules(owning(() => {})))).toEqual([]);
+    expect(sealUseMoves(new ToriiValleyRules(owning(() => {})))).toEqual([]);
   });
 
   it('is offered once: after "Use", it is gone', () => {
-    expect(customMoves(new ToriiValleyRules(withBamboo(oneTile)))).toEqual([]);
+    expect(sealUseMoves(new ToriiValleyRules(withBamboo(oneTile)))).toEqual([]);
   });
 });
 
@@ -141,8 +141,8 @@ describe('The Bamboo Seal with the Village Seal', () => {
     playAll(rules, returnSealMove(rules, game, LANDSCAPE.VILLAGE));
     expect(game.rule).toMatchObject({ id: RULE_ID.VILLAGE_SEAL });
     expect(offered(game).has('0,2')).toBe(false);
-    expect(customMoves(rules)).toEqual([useSealMove(LANDSCAPE.BAMBOO)]);
-    playAll(rules, useSealMove(LANDSCAPE.BAMBOO));
+    expect(sealUseMoves(rules)).toEqual([useSealMove(game, LANDSCAPE.BAMBOO)]);
+    playAll(rules, useSealMove(game, LANDSCAPE.BAMBOO));
     expect(offered(game).has('0,2')).toBe(true);
   });
 });

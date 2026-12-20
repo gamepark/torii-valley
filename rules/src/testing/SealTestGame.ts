@@ -15,8 +15,6 @@ export type TileMove = ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>;
 
 export const PASS: CustomMove = { kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.PASS };
 export const END_TURN: CustomMove = { kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.END_TURN };
-/** "Use" pressed on the Water or Bamboo Seal */
-export const useSealMove = (landscape: LANDSCAPE): CustomMove => ({ kind: MoveKind.CustomMove, type: CUSTOM_MOVE_TYPE.USE_SEAL, data: landscape });
 export const SEAL_SUPPLY: Location = { type: LOCATION_TYPE.SEAL_SUPPLY };
 
 export const indexesAt = (game: Game, type: LOCATION_TYPE, id?: number) =>
@@ -98,3 +96,10 @@ export const reserve = (game: Game, id = LANDSCAPE_TILE.WATER) => {
   relocate(game, index, { type: LOCATION_TYPE.ON_SEAL, parent: sealIndex(game, LANDSCAPE.MOUNTAIN) });
   return index;
 };
+
+/** "Use" pressed on the Water or Bamboo Seal: the Seal is rotated */
+export const useSealMove = (game: Game, landscape: LANDSCAPE): TileMove =>
+  new ToriiValleyRules(game).material(MATERIAL_TYPE.SEAL).index(sealIndex(game, landscape)).rotateItem(true) as TileMove;
+/** The "Use" moves offered: rotations of the Seals of the Artist */
+export const sealUseMoves = (rules: ToriiValleyRules, player: PLAYER_COLOR = FIRST) =>
+  itemMoves(rules, player, MATERIAL_TYPE.SEAL).filter((move) => move.location.type === LOCATION_TYPE.PLAYER_SEALS);

@@ -1,4 +1,4 @@
-import { CustomMove, isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
+import { isMoveItemType, ItemMove, Location, MaterialMove, PlayerTurnRule } from '@gamepark/rules-api';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { LANDSCAPE } from '../material/Landscape';
@@ -49,11 +49,6 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
     ];
   }
 
-  /** "Use" turns on the power of the Water or Bamboo Seal: its moves are then offered */
-  public onCustomMove(move: CustomMove): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
-    return new SealActivation(this.game).useSeal(this.player, move);
-  }
-
   public beforeItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (!isMoveItemType(MATERIAL_TYPE.LANDSCAPE_TILE)(move)) return [];
     const { location } = this.material(MATERIAL_TYPE.LANDSCAPE_TILE).getItem(move.itemIndex);
@@ -61,14 +56,13 @@ export class PlaceTileRule extends PlayerTurnRule<PLAYER_COLOR, MATERIAL_TYPE, L
     if (move.location.type !== LOCATION_TYPE.PAINT_BOARD_SPACE) return [];
     if (location.type === LOCATION_TYPE.WHEEL_NOTCH && new AvailableTiles(this.game).notchTiles(location.id).length === 1)
       this.memorize(MEMORY.EMPTIED_WHEEL, location.id);
-    return new PlacementEffects(this.game).getEffects(move.itemIndex, move.location);
+    return [...new SealActivation(this.game).clear(this.player), ...new PlacementEffects(this.game).getEffects(move.itemIndex, move.location)];
   }
 
   public afterItemMove(move: ItemMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>): MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE, RULE_ID>[] {
     if (isMoveItemType(MATERIAL_TYPE.SEAL)(move) && this.material(MATERIAL_TYPE.SEAL).getItem(move.itemIndex).id === LANDSCAPE.VILLAGE)
       return [this.startRule(RULE_ID.VILLAGE_SEAL)];
     if (!isBoardPlacement(move)) return [];
-    new SealActivation(this.game).clear(this.player);
     const emptiedWheel = this.remind<WHEEL | undefined>(MEMORY.EMPTIED_WHEEL);
     const flow = new TurnFlow(this.game);
     if (emptiedWheel == null) return flow.continueTurn(this.player);

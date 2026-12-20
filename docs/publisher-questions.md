@@ -39,5 +39,5 @@ the Water or the Bamboo Seal. On the table, the Artist simply announces it.
 of their turn before placing their tile. Until then, the Water swaps and the spaces with a missing support are not
 offered. The Seal goes back to the centre only when its power is actually used: a Water swap, or a tile placed on a
 space with a missing support. A Seal turned on and not used is kept for a later turn. The Bamboo Seal can also be used
-for a tile drawn with the Village Seal or for the tile reserved on the Mountain Seal. Damien's ruling after a playtest;
-it does not change the rules, only how the choice is made.
+for a tile drawn with the Village Seal or for the tile reserved on the Mountain Seal. A Seal turned on lies on its side, so that every Artist
+sees it. Damien's ruling after a playtest; it does not change the rules, only how the choice is made.

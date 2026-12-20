@@ -62,11 +62,11 @@ describe('The Mountain Seal: the reserved tile', () => {
   });
 
   it('is placed on a space with a missing support with the Bamboo Seal', () => {
-    const { tile, rules } = owned(FIRST, undefined, (prepared) => {
+    const { game, tile, rules } = owned(FIRST, undefined, (prepared) => {
       fillSpaces(prepared, FIRST, [{ x: 0, y: 1 }]);
       giveSeal(prepared, LANDSCAPE.BAMBOO);
     });
-    playAll(rules, useSealMove(LANDSCAPE.BAMBOO));
+    playAll(rules, useSealMove(game, LANDSCAPE.BAMBOO));
     const spaces = itemMoves(rules)
       .filter((move) => move.itemIndex === tile)
       .map((move) => `${move.location.x},${move.location.y}`);

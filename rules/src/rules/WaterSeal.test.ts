@@ -6,7 +6,7 @@ import { ToriiValleyRules } from '../ToriiValleyRules';
 import { RULE_ID } from './RuleId';
 import { centerIndex, createGame, FIRST, Game, notchIndex, playAll, SECOND, tiles } from '../testing/TestGame';
 import {
-  customMoves,
+  sealUseMoves,
   giveSeal,
   indexesAt,
   itemMoves,
@@ -26,7 +26,7 @@ const swapMoves = (game: Game, player = FIRST): TileMove[] =>
 const withWater = (owner = FIRST) => {
   const game = createGame();
   giveSeal(game, LANDSCAPE.WATER, owner);
-  playAll(new ToriiValleyRules(game), useSealMove(LANDSCAPE.WATER));
+  playAll(new ToriiValleyRules(game), useSealMove(game, LANDSCAPE.WATER));
   return game;
 };
 const notchOf = (game: Game, index: number) => tiles(game)[index].location;
@@ -82,13 +82,14 @@ describe('The Water Seal: "Use"', () => {
   it('offers no swap until the Artist presses "Use"', () => {
     const game = owning();
     expect(swapMoves(game)).toEqual([]);
-    expect(customMoves(new ToriiValleyRules(game))).toEqual([useSealMove(LANDSCAPE.WATER)]);
+    expect(sealUseMoves(new ToriiValleyRules(game))).toEqual([useSealMove(game, LANDSCAPE.WATER)]);
   });
 
   it('is offered once: after "Use", the swaps replace it', () => {
     const game = withWater();
     expect(swapMoves(game).length).toBeGreaterThan(0);
-    expect(customMoves(new ToriiValleyRules(game))).toEqual([]);
+    expect(sealLocation(game, LANDSCAPE.WATER).rotation).toBe(true);
+    expect(sealUseMoves(new ToriiValleyRules(game))).toEqual([]);
   });
 
   it('keeps the Seal when the Artist places a tile without swapping, and turns it off for the next turn', () => {
@@ -96,12 +97,13 @@ describe('The Water Seal: "Use"', () => {
     const rules = new ToriiValleyRules(game);
     playAll(rules, placeMove(rules, notchIndex(game, WHEEL.LARGE, 0), FIRST, { x: 0, y: 1 }));
     expect(sealLocation(game, LANDSCAPE.WATER)).toMatchObject({ type: LOCATION_TYPE.PLAYER_SEALS, player: FIRST });
+    expect(sealLocation(game, LANDSCAPE.WATER).rotation).toBeUndefined();
     game.rule = { id: RULE_ID.PLACE_TILE, player: FIRST };
     expect(swapMoves(game)).toEqual([]);
   });
 
   it('is not offered to an Artist who does not own the Seal', () => {
-    expect(customMoves(new ToriiValleyRules(createGame()))).toEqual([]);
+    expect(sealUseMoves(new ToriiValleyRules(createGame()))).toEqual([]);
   });
 });
 

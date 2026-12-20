@@ -5,7 +5,5 @@ export enum MEMORY {
   /** The Artist whose turn the Mountain Seal interrupts: their turn resumes once the Seal's owner has reserved or passed */
   TURN_ARTIST,
   /** The Seal row the placed tile completed with 3 different Landscapes, until the Artist chooses a Seal or passes */
-  SEAL_ROW,
-  /** For each Artist, the Seals (LANDSCAPE[]) whose power they turned on this turn: Water and Bamboo, until their tile is placed */
-  ACTIVE_SEALS
+  SEAL_ROW
 }

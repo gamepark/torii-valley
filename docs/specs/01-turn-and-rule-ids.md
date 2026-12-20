@@ -79,8 +79,8 @@ On start: if the Artist's Paintbrush is `ON_BOARD`, it goes `BESIDE_BOARD` (the 
 protected for a whole round; they still own it and can still use it, but another Artist can now take it with a
 Paintbrush tile (Damien's ruling, open question 1).
 
-Legal moves: `moveItem` of a Landscape tile onto an open space of the Artist's board (one drag from the wheel to the
-board). The tile can come from:
+Legal moves: `moveItem` of a Landscape tile onto an open space of the Artist's board (one click on the tile, then one
+on the space). The tile can come from:
 
 - a notch of a wheel, if it is available: the notch an arrow points at (`x = 0` or the last one), or a notch next to an
   empty notch;
@@ -92,13 +92,16 @@ The centre tile of the large wheel is never available, even with the Paintbrush 
 
 An open space is empty, and all its supports are present. With the Bamboo Seal, one support may be missing, never both
 (on an edge, either the diagonal tile or the tile 2 rows below: Damien's ruling, see `docs/publisher-questions.md`),
-and never on the top row ("vous ne pouvez pas mettre fin à la partie de cette façon", p. 7). Its use is deduced from the
-space.
+and never on the top row ("vous ne pouvez pas mettre fin à la partie de cette façon", p. 7). These spaces are offered
+only once the Artist turned the Seal on with "Use" (Damien's playtest ruling, see `docs/publisher-questions.md`); its use
+is then deduced from the space.
 
 Other moves of the same rule:
 
-- **Water Seal**, before the tile is taken: `moveItem` of a wheel tile onto another tile of the same wheel; the 2 tiles
-  swap. The Seal goes back to `SEAL_SUPPLY`, and the rule stays `PLACE_TILE`.
+- **"Use" on the Water or Bamboo Seal** (Damien's playtest ruling): the Seal is rotated, offered only if it would do
+  something. It stands straight again when the tile is placed; a Seal turned on and not used is kept.
+- **Water Seal**, once turned on and before the tile is taken: `moveItem` of a wheel tile onto another tile of the same
+  wheel; the 2 tiles swap. The Seal goes back to `SEAL_SUPPLY`, and the rule stays `PLACE_TILE`.
 - **Village Seal**: `moveItem` of the Seal to `SEAL_SUPPLY`, then `VILLAGE_SEAL`.
 
 Consequences of the placement, all triggered by the move itself, in this order:
@@ -157,8 +160,10 @@ stack is not empty; it wins the Paintbrush if it is on the mat or beside any boa
   "Choisissez une des 3 tuiles" / "X choisit une des 3 tuiles"; "Réservez une tuile ou passez" / "X peut réserver une
   tuile"; "Choisissez un Sceau" / "X choisit un Sceau"; "Remplacez une tuile de votre Tableau" / "X remplace une tuile";
   "Terminer mon tour" button with its countdown / "X termine son tour".
-- Drag and drop from a wheel to the board; the open spaces are highlighted. The Paintbrush, Bamboo and Mountain Seals
-  need no button. A "Passer" button for the Mountain Seal and for the choice of a Seal.
+- Clicks only, no drag and drop (playtest): a click selects a tile, its targets are highlighted, a click on one plays
+  it; with the Water Seal on, a click on another tile of the wheel swaps them. A "Utiliser" button beside the Water and
+  Bamboo Seals; the Paintbrush and Mountain Seals need none. A "Passer" button for the Mountain Seal and for the choice
+  of a Seal.
 - `giveTime`: about 10 s for `MOUNTAIN_SEAL`, played out of turn.
 - Help dialogs: a later step, after the rules.
 
