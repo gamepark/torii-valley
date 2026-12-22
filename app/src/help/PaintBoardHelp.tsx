@@ -21,23 +21,19 @@ export const PaintBoardHelp = ({ item }: MaterialHelpProps<PLAYER_COLOR, MATERIA
   return (
     <>
       <h2>{t(getTitleKey(owner, me), { player: name })}</h2>
-      <h3>{t('help.board.placement')}</h3>
       <p>
         <Trans i18nKey="help.board.first" components={{ strong }} />
       </p>
       <p>
         <Trans i18nKey="help.board.support" components={{ strong }} />
       </p>
-      <p>{t('help.board.edges')}</p>
       <p>{t('help.board.groups')}</p>
-      <h3>{t('help.board.spaces')}</h3>
       <p>
-        <Trans i18nKey="help.board.seals" components={{ seal: <HelpLink type={MATERIAL_TYPE.SEAL} /> }} />
+        <Trans i18nKey="help.board.seals" components={{ strong, seal: <HelpLink type={MATERIAL_TYPE.SEAL} /> }} />
       </p>
       <p>
-        <Trans i18nKey="help.board.parchment" components={{ parchment: <HelpLink type={MATERIAL_TYPE.PARCHMENT} /> }} />
+        <Trans i18nKey="help.board.parchment" components={{ strong, parchment: <HelpLink type={MATERIAL_TYPE.PARCHMENT} /> }} />
       </p>
-      <h3>{t('help.board.end')}</h3>
       <p>
         <Trans i18nKey="help.board.top" components={{ strong }} />
       </p>

@@ -25,9 +25,6 @@ export const TileHelp = ({ item, itemIndex }: MaterialHelpProps<PLAYER_COLOR, MA
     <>
       <h2>{t('help.tile.title', { landscape: t(`landscape.${getLandscape(tile)}`) })}</h2>
       <TileLocationHelp item={{ ...item, id: tile }} itemIndex={itemIndex} />
-      <p>
-        <Trans i18nKey="help.tile.groups" components={{ board: <HelpLink type={MATERIAL_TYPE.PAINT_BOARD} /> }} />
-      </p>
       {torii !== undefined && <ToriiHelp color={torii} />}
       {hasBrush(tile) && (
         <p>

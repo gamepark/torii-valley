@@ -15,17 +15,17 @@ type TileLocationHelpProps = {
   itemIndex?: number;
 };
 
-/** What a tile means where it lies: around a wheel, in the centre of the large wheel, drawn, or reserved */
+/** What a tile means where it lies, when the table does not show it: not available on a wheel, in the centre of the large wheel, drawn, or reserved */
 export const TileLocationHelp = ({ item, itemIndex }: TileLocationHelpProps) => {
   const { t } = useTranslation();
   const rules = useRules<ToriiValleyRules>()!;
   const wheel = <HelpLink type={MATERIAL_TYPE.WHEEL} id={item.location?.id} />;
   switch (item.location?.type) {
     case LOCATION_TYPE.WHEEL_NOTCH: {
-      const available = itemIndex !== undefined && isAvailableTile(rules.game, itemIndex);
+      if (itemIndex !== undefined && isAvailableTile(rules.game, itemIndex)) return null;
       return (
         <p>
-          <Trans i18nKey={available ? 'help.tile.available' : 'help.tile.unavailable'} components={{ wheel }} />
+          <Trans i18nKey="help.tile.unavailable" components={{ wheel, paintbrush: <HelpLink type={MATERIAL_TYPE.PAINTBRUSH} /> }} />
         </p>
       );
     }

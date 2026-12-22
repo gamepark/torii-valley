@@ -7,7 +7,6 @@ export const ToriiHelp = ({ color }: { color: TORII_COLOR }) => {
   return (
     <>
       <h3>{t('help.torii.title', { color: t(`torii.${color}`) })}</h3>
-      <p>{t('help.torii.sets')}</p>
       <p>
         <Trans i18nKey="help.torii.score" components={{ strong: <strong /> }} />
       </p>

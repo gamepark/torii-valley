@@ -21,7 +21,6 @@ export const ObjectiveCardHelp = ({ item }: MaterialHelpProps<PLAYER_COLOR, MATE
       <p>
         <Trans i18nKey={`help.objective.${card}`} components={{ strong: <strong /> }} />
       </p>
-      <p>{t('help.objective.end')}</p>
     </>
   );
 };
