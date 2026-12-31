@@ -59,7 +59,11 @@ same number of turns (if the trigger is the player to the right of the first pla
 
 ## Scoring
 - Parchment (5/4/3), Paintbrush +2
-- Objectives of the 5 Landscapes (cards A/B/C): texts in `app/public/translation/fr.json` (`help.objective.*`); **[TO CHECK] scoring rules of each card, to confirm in the scoring batch**
+- Objectives of the 5 Landscapes (cards A/B/C): points of each card in `docs/specs/02-end-and-scoring.md` ("Scoring"), checked against the printed French cards; texts in `app/public/translation/fr.json` (`help.objective.*`). Points settled by Damien (see `docs/publisher-questions.md`):
+  - A group is at least 2 tiles (Village B, Water A: a single tile scores 0), except on Water C, where 1 Water is a group.
+  - Bamboo A: 30 points at most, even with 6 groups. Bamboo B: 4 / 10 / 16, the French values.
+  - Village A, Water C: the neighbours are the previous and the next Artist; at 2 players the opponent counts once.
+  - Water B: the first and last spaces of rows 4 and 6 do not touch the edge of the board.
 - Torii: sets of different colours, each Torii in one set only. 1→0, 2→2, 3→4, 4→7, 5→10.
 - Tie: most Torii, then the owner of the Paintbrush, then a shared victory.
 

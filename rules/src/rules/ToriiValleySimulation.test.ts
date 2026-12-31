@@ -1,9 +1,11 @@
-import { MaterialGame } from '@gamepark/rules-api';
+import { getEnumValues, MaterialGame } from '@gamepark/rules-api';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LANDSCAPE_TILE_COUNT } from '../material/LandscapeTile';
 import { LOCATION_TYPE } from '../material/LocationType';
 import { MATERIAL_TYPE } from '../material/MaterialType';
 import { PLAYER_COLOR } from '../PlayerColor';
+import { ArtistScore } from '../scoring/ArtistScore';
+import { SCORE_LINE } from '../scoring/ScoreLine';
 import { ToriiValleyRules } from '../ToriiValleyRules';
 import { ToriiValleySetup } from '../ToriiValleySetup';
 import { RULE_ID } from './RuleId';
@@ -30,6 +32,20 @@ const assertInvariants = (game: Game) => {
     .filter(({ location, quantity }) => quantity !== 0 && (location.type === LOCATION_TYPE.PAINT_BOARD_SPACE || location.type === LOCATION_TYPE.WHEEL_NOTCH))
     .map(({ location }) => `${location.type}/${location.player}/${location.id}/${location.x}/${location.y}`);
   expect(new Set(places).size).toBe(places.length);
+};
+
+/** At the end of a game, each score is a whole number of points, the sum of its lines */
+const assertScores = (rules: ToriiValleyRules) => {
+  const score = new ArtistScore(rules.game);
+  const lines = getEnumValues(SCORE_LINE).filter((line) => line !== SCORE_LINE.TOTAL);
+  for (const player of rules.game.players) {
+    const points = lines.map((line) => score.getPoints(player, line));
+    for (const value of points) expect(value).toBeGreaterThanOrEqual(0);
+    const total = rules.getScore(player);
+    expect(Number.isInteger(total)).toBe(true);
+    expect(total).toBeGreaterThanOrEqual(0);
+    expect(total).toBe(points.reduce((sum, value) => sum + value, 0));
+  }
 };
 
 const simulate = (playerCount: number, seed: number) => {
@@ -64,6 +80,7 @@ describe('Random full games (base turn)', () => {
         const { rules, played } = simulate(playerCount, seed);
         expect(rules.isOver()).toBe(true);
         expect(played).toBeLessThan(MAX_MOVES);
+        assertScores(rules);
       });
     }
   }

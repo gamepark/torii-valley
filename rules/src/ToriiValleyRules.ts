@@ -1,4 +1,5 @@
 import {
+  CompetitiveScore,
   HiddenMaterialRules,
   hideItemId,
   isSelectItemType,
@@ -19,6 +20,8 @@ import { EndOfTurnRule } from './rules/EndOfTurnRule';
 import { MountainSealRule } from './rules/MountainSealRule';
 import { PlaceTileRule } from './rules/PlaceTileRule';
 import { VillageSealRule } from './rules/VillageSealRule';
+import { ArtistScore } from './scoring/ArtistScore';
+import { SCORE_LINE } from './scoring/ScoreLine';
 
 /** Seconds each player gets for each turn */
 const TURN_TIME = 60;
@@ -31,7 +34,9 @@ const MOUNTAIN_SEAL_TIME = 10;
  */
 export class ToriiValleyRules
   extends HiddenMaterialRules<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>
-  implements TimeLimit<MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, PLAYER_COLOR>
+  implements
+    TimeLimit<MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, PLAYER_COLOR>,
+    CompetitiveScore<MaterialGame<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, MaterialMove<PLAYER_COLOR, MATERIAL_TYPE, LOCATION_TYPE>, PLAYER_COLOR>
 {
   public rules = {
     [RULE_ID.PLACE_TILE]: PlaceTileRule,
@@ -78,5 +83,13 @@ export class ToriiValleyRules
 
   public giveTime(): number {
     return this.game.rule?.id === RULE_ID.MOUNTAIN_SEAL ? MOUNTAIN_SEAL_TIME : TURN_TIME;
+  }
+
+  public getScore(player: PLAYER_COLOR): number {
+    return new ArtistScore(this.game).getPoints(player, SCORE_LINE.TOTAL);
+  }
+
+  public getTieBreaker(tieBreaker: number, player: PLAYER_COLOR): number | undefined {
+    return new ArtistScore(this.game).getTieBreaker(tieBreaker, player);
   }
 }

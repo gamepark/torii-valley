@@ -59,7 +59,9 @@ export const getSupports = ({ x, y }: XYCoordinates): XYCoordinates[] => {
 const SEAL_ROW = { lower: 2, upper: 4 };
 export const SEAL_ROWS = [SEAL_ROW.lower, SEAL_ROW.upper];
 
-const isIn = (spaces: XYCoordinates[]) => (space: XYCoordinates) => spaces.some(({ x, y }) => x === space.x && y === space.y);
+export const isSameSpace = (a: XYCoordinates) => (b: XYCoordinates) => a.x === b.x && a.y === b.y;
+
+const isIn = (spaces: XYCoordinates[]) => (space: XYCoordinates) => spaces.some(isSameSpace(space));
 
 /** The empty spaces whose supports all hold a tile, given the spaces that hold a tile */
 export const getOpenSpaces = (filled: XYCoordinates[]): XYCoordinates[] => {

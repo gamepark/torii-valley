@@ -29,6 +29,7 @@ This repository adapts **Torii Valley** (La Vallée des Torī, Origames) to the 
 rules/src/                      # Server-side game logic (@gamepark/rules-api)
   ├── material/                 # MaterialType, LocationType, LandscapeTile (tile designs and counts)
   ├── rules/                    # RuleId and one *Rule.ts per phase
+  ├── scoring/                  # Score of the Artists: Objective cards, score lines, tie-breakers
   ├── testing/                  # Helpers shared by the unit tests (excluded from the build)
   ├── ToriiValleyRules.ts       # Main rules class
   ├── ToriiValleySetup.ts       # Initial game setup
@@ -37,6 +38,7 @@ app/src/                        # Client-side React UI (@gamepark/react-game)
   ├── material/Material.ts      # Visual descriptions (sizes, images)
   ├── locators/                 # Positions on the table (anchors in layout/)
   ├── headers/                  # One header per RuleId
+  ├── scoring/                  # Result dialog: score lines, their labels, the tie-break sentence
   ├── help/                     # Help dialog of each material, opened from its Description's `help`
   └── images/                   # Assets, lossless WebP (table/ holds the background and the bamboo mat)
 app/public/
