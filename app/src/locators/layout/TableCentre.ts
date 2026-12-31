@@ -23,3 +23,6 @@ export const WHEEL_CENTER_TILE_OFFSET = -0.62;
 
 /** The Paintbrush lies on the mat, under the small wheel */
 export const PAINTBRUSH_POSITION: XYCoordinates = { x: 9.5, y: 8.6 };
+
+/** The tiles drawn from the bag by the Village or the Cherry Seal, in a column between the 2 wheels, above them */
+export const DRAWN_TILES_POSITION: XYCoordinates = { x: 1.25, y: -6 };

@@ -2,12 +2,12 @@ import { css } from '@emotion/react';
 import { Avatar, PlayerTimer, usePlayerName, useRules } from '@gamepark/react-game';
 import { MATERIAL_TYPE } from '@gamepark/torii-valley/material/MaterialType';
 import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
+import { ArtistScore } from '@gamepark/torii-valley/scoring/ArtistScore';
 import { ToriiValleyRules } from '@gamepark/torii-valley/ToriiValleyRules';
 import { CSSProperties, FC } from 'react';
 import { BAND_HEIGHT } from '../locators/layout/MaterialSizes';
 import { FIRST_PLAYER_TOKEN_ROOM } from '../locators/layout/PlayerArea';
 import { PLAYER_COLORS } from './PlayerColors';
-import { toriiCounts } from './ToriiCounts';
 import { ToriiSlip } from './ToriiSlip';
 
 /** The band of a player: the avatar, the name and the timer of the player, then their collection of Torii */
@@ -15,7 +15,7 @@ export const PaintBoardBand: FC<{ player: PLAYER_COLOR }> = ({ player }) => {
   const rules = useRules<ToriiValleyRules>()!;
   const name = usePlayerName(player);
   const active = rules.isTurnToPlay(player);
-  const counts = toriiCounts(rules, player);
+  const counts = new ArtistScore(rules.game).getToriiCounts(player);
   return (
     <div css={[BAND_CSS, active && ACTIVE_CSS]} style={bandStyle(rules, player)}>
       <Avatar playerId={player} css={AVATAR_CSS} />

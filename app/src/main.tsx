@@ -9,6 +9,7 @@ import { App } from './App';
 import './dev/demoState';
 import { LOCATORS } from './locators/Locators';
 import { MATERIAL } from './material/Material';
+import { ToriiValleyScoring } from './scoring/ToriiValleyScoring';
 import { THEME } from './theme';
 
 createRoot(document.getElementById('root')!).render(
@@ -22,6 +23,7 @@ createRoot(document.getElementById('root')!).render(
       locators={LOCATORS}
       animations={GAME_ANIMATIONS}
       theme={THEME}
+      scoring={new ToriiValleyScoring()}
     >
       <App />
     </GameProvider>

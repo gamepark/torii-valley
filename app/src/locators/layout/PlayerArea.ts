@@ -1,5 +1,6 @@
 import { PLAYER_COLOR } from '@gamepark/torii-valley/PlayerColor';
 import { XYCoordinates } from '@gamepark/rules-api';
+import { isOddRow } from '@gamepark/torii-valley/material/PaintBoardSpace';
 import { half, pixelsToCm } from './Geometry';
 import { BAND_HEIGHT, GAP, PAINT_BOARD_SIZE, PAINTBRUSH_SIZE, PARCHMENT_DIAMETER, SEAL_SIZE } from './MaterialSizes';
 import { bandPlacement, paintBoardPosition, paintBoardScale } from './Seats';
@@ -12,13 +13,11 @@ const BOARD_IMAGE_CENTER = { x: 1125, y: 850 };
 const ODD_ROW = { left: 484, step: 484 };
 const EVEN_ROW = { left: 726, step: 483 };
 const FIRST_ROW = { y: 1432, step: 154.7 };
-/** The rows alternate: odd, even, odd… */
-const ROW_KINDS = 2;
 
 export const boardSpacePosition = (player: PLAYER_COLOR, players: PLAYER_COLOR[], me: PLAYER_COLOR | undefined, x: number, y: number): XYCoordinates => {
   const board = paintBoardPosition(player, players, me);
   const scale = paintBoardScale(player, players, me);
-  const row = y % ROW_KINDS ? ODD_ROW : EVEN_ROW;
+  const row = isOddRow(y) ? ODD_ROW : EVEN_ROW;
   const px = row.left + row.step * x;
   const py = FIRST_ROW.y - FIRST_ROW.step * (y - 1);
   return { x: board.x + pixelsToCm(px - BOARD_IMAGE_CENTER.x) * scale, y: board.y + pixelsToCm(py - BOARD_IMAGE_CENTER.y) * scale };
